@@ -1,0 +1,112 @@
+[
+  {
+    "id": "T001",
+    "empCode": "KV001",
+    "name": "Dr. Sunita Sharma",
+    "subject": "Mathematics",
+    "qualification": "M.Sc, B.Ed, Ph.D",
+    "exp": "15 years",
+    "contact": "9876501001",
+    "classIncharge": "10-A",
+    "color": "#1A237E"
+  },
+  {
+    "id": "T002",
+    "empCode": "KV002",
+    "name": "Mr. Rajesh Gupta",
+    "subject": "Science",
+    "qualification": "M.Sc, B.Ed",
+    "exp": "12 years",
+    "contact": "9876501002",
+    "classIncharge": "9-B",
+    "color": "#2E7D32"
+  },
+  {
+    "id": "T003",
+    "empCode": "KV003",
+    "name": "Mrs. Priya Verma",
+    "subject": "English",
+    "qualification": "M.A, B.Ed",
+    "exp": "10 years",
+    "contact": "9876501003",
+    "classIncharge": "8-A",
+    "color": "#FF6F00"
+  },
+  {
+    "id": "T004",
+    "empCode": "KV004",
+    "name": "Mr. Anil Patel",
+    "subject": "Hindi",
+    "qualification": "M.A, B.Ed",
+    "exp": "18 years",
+    "contact": "9876501004",
+    "classIncharge": "6-B",
+    "color": "#0277BD"
+  },
+  {
+    "id": "T005",
+    "empCode": "KV005",
+    "name": "Mrs. Kavita Rao",
+    "subject": "Social Science",
+    "qualification": "M.A, B.Ed",
+    "exp": "8 years",
+    "contact": "9876501005",
+    "classIncharge": "12-A",
+    "color": "#6A1B9A"
+  },
+  {
+    "id": "T006",
+    "empCode": "KV006",
+    "name": "Mr. Suresh Chandra",
+    "subject": "Physics",
+    "qualification": "M.Sc, B.Ed",
+    "exp": "14 years",
+    "contact": "9876501006",
+    "classIncharge": "11-A",
+    "color": "#00838F"
+  },
+  {
+    "id": "T007",
+    "empCode": "KV007",
+    "name": "Mrs. Meera Singh",
+    "subject": "Chemistry",
+    "qualification": "M.Sc, B.Ed",
+    "exp": "11 years",
+    "contact": "9876501007",
+    "classIncharge": "11-B",
+    "color": "#4E342E"
+  },
+  {
+    "id": "T008",
+    "empCode": "KV008",
+    "name": "Mr. Devendra Jain",
+    "subject": "Biology",
+    "qualification": "M.Sc, B.Ed",
+    "exp": "9 years",
+    "contact": "9876501008",
+    "classIncharge": "10-B",
+    "color": "#558B2F"
+  },
+  {
+    "id": "T009",
+    "empCode": "KV009",
+    "name": "Mrs. Anjali Sharma",
+    "subject": "Computer Science",
+    "qualification": "MCA, B.Ed",
+    "exp": "7 years",
+    "contact": "9876501009",
+    "classIncharge": "12-B",
+    "color": "#4527A0"
+  },
+  {
+    "id": "T010",
+    "empCode": "KV010",
+    "name": "Mr. Rakesh Malviya",
+    "subject": "Physical Education",
+    "qualification": "M.P.Ed",
+    "exp": "16 years",
+    "contact": "9876501010",
+    "classIncharge": "",
+    "color": "#BF360C"
+  }
+]

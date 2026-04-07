@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PM SHRI Kendriya Vidyalaya Mandsaur</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --navy: #1A237E;
+  --navy-light: #283593;
+  --navy-dark: #0D1457;
+  --saffron: #FF6F00;
+  --saffron-light: #FFA000;
+  --green: #2E7D32;
+  --green-light: #43A047;
+  --bg: #F0F2F8;
+  --card: #FFFFFF;
+  --sidebar-w: 260px;
+  --topbar-h: 64px;
+  --text: #1a1a2e;
+  --text2: #5c6080;
+  --text3: #9095B0;
+  --border: #E0E3F0;
+  --danger: #C62828;
+  --success: #2E7D32;
+  --warning: #F57F17;
+  --info: #0277BD;
+  --radius: 12px;
+  --shadow: 0 2px 12px rgba(26,35,126,0.08);
+  --shadow-md: 0 4px 24px rgba(26,35,126,0.13);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); overflow-x:hidden; }
+h1,h2,h3,h4,h5 { font-family:'Poppins',sans-serif; }
+a { text-decoration:none; color:inherit; }
+button { cursor:pointer; font-family:'Inter',sans-serif; }
+input,select,textarea { font-family:'Inter',sans-serif; }
+::-webkit-scrollbar { width:5px; height:5px; }
+::-webkit-scrollbar-track { background:transparent; }
+::-webkit-scrollbar-thumb { background:var(--border); border-radius:10px; }
+#loginPage {
+  min-height:100vh; display:flex;
+  background: linear-gradient(135deg, #0D1457 0%, #1A237E 40%, #283593 70%, #1565C0 100%);
+}
+.login-left {
+  flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding:3rem; position:relative; overflow:hidden;
+}
+.login-left::before {
+  content:''; position:absolute; top:-60px; right:-60px;
+  width:300px; height:300px; border-radius:50%;
+  background:rgba(255,111,0,0.12); pointer-events:none;
+}
+.login-left::after {
+  content:''; position:absolute; bottom:-80px; left:-80px;
+  width:350px; height:350px; border-radius:50%;
+  background:rgba(46,125,50,0.10); pointer-events:none;
+}
+.kv-logo-wrap { position:relative; z-index:1; text-align:center; animation:fadeUp .8s ease; }
+.kv-shield { width:120px; height:140px; margin:0 auto 1.5rem; filter:drop-shadow(0 8px 24px rgba(255,111,0,0.35)); }
+.login-school-name { color:#fff; font-family:'Poppins',sans-serif; font-size:1.6rem; font-weight:700; line-height:1.3; text-align:center; }
+.login-school-sub { color:rgba(255,255,255,0.7); font-size:0.9rem; margin-top:.5rem; text-align:center; }
+.login-motto { margin-top:2rem; padding:.6rem 1.5rem; border:1px solid rgba(255,111,0,0.4); border-radius:30px; color:var(--saffron-light); font-family:'Poppins',sans-serif; font-size:1.1rem; background:rgba(255,111,0,0.08); letter-spacing:2px; }
+.login-motto-eng { color:rgba(255,255,255,0.5); font-size:.75rem; margin-top:.4rem; text-align:center; }
+.login-stats { display:flex; gap:2rem; margin-top:2.5rem; }
+.login-stat { text-align:center; }
+.login-stat-num { font-family:'Poppins',sans-serif; font-size:1.8rem; font-weight:700; color:var(--saffron-light); }
+.login-stat-label { color:rgba(255,255,255,0.6); font-size:.72rem; }
+.login-right { width:440px; display:flex; align-items:center; justify-content:center; padding:2rem; background:rgba(255,255,255,0.03); backdrop-filter:blur(20px); border-left:1px solid rgba(255,255,255,0.08); }
+.login-card { background:#fff; border-radius:20px; padding:2.5rem; width:100%; box-shadow:0 20px 60px rgba(0,0,0,0.3); animation:fadeUp .6s ease .2s both; }
+.login-card h2 { font-family:'Poppins',sans-serif; font-size:1.5rem; color:var(--navy); margin-bottom:.3rem; }
+.login-card p { color:var(--text2); font-size:.85rem; margin-bottom:1.8rem; }
+.form-group { margin-bottom:1.2rem; }
+.form-group label { display:block; font-size:.8rem; font-weight:500; color:var(--text2); margin-bottom:.4rem; text-transform:uppercase; letter-spacing:.5px; }
+.form-group input, .form-group select { width:100%; padding:.75rem 1rem; border:1.5px solid var(--border); border-radius:10px; font-size:.9rem; transition:.2s; background:#fff; color:var(--text); }
+.form-group input:focus, .form-group select:focus { outline:none; border-color:var(--navy); box-shadow:0 0 0 3px rgba(26,35,126,.1); }
+.btn-login { width:100%; padding:.85rem; background:var(--navy); color:#fff; border:none; border-radius:10px; font-size:1rem; font-weight:600; font-family:'Poppins',sans-serif; transition:.2s; margin-top:.5rem; }
+.btn-login:hover { background:var(--navy-light); transform:translateY(-1px); box-shadow:0 6px 20px rgba(26,35,126,.3); }
+.btn-login:disabled { opacity:.6; cursor:not-allowed; transform:none; }
+.demo-creds { margin-top:1.5rem; background:var(--bg); border-radius:10px; padding:1rem; }
+.demo-creds h4 { font-size:.75rem; font-weight:600; color:var(--text2); text-transform:uppercase; letter-spacing:.5px; margin-bottom:.6rem; }
+.demo-row { display:flex; justify-content:space-between; font-size:.78rem; padding:.25rem 0; color:var(--text2); border-bottom:1px solid var(--border); }
+.demo-row:last-child { border:none; }
+.demo-role { font-weight:600; color:var(--navy); }
+.login-error { background:#FFEBEE; border:1px solid #FFCDD2; color:var(--danger); border-radius:8px; padding:.6rem 1rem; font-size:.82rem; margin-bottom:1rem; display:none; }
+#app { display:none; height:100vh; flex-direction:row; }
+.sidebar { width:var(--sidebar-w); background:var(--navy-dark); display:flex; flex-direction:column; position:fixed; top:0; left:0; height:100vh; z-index:100; transition:.3s; overflow:hidden; }
+.sidebar.collapsed { width:72px; }
+.sidebar-logo { display:flex; align-items:center; gap:12px; padding:1.1rem 1.2rem; border-bottom:1px solid rgba(255,255,255,0.08); flex-shrink:0; }
+.sidebar-logo svg { width:38px; height:38px; flex-shrink:0; }
+.sidebar-logo-text { overflow:hidden; }
+.sidebar-logo-text .school-name { font-family:'Poppins',sans-serif; font-size:.72rem; font-weight:700; color:#fff; line-height:1.2; }
+.sidebar-logo-text .school-sub { font-size:.62rem; color:rgba(255,255,255,.5); }
+.sidebar.collapsed .sidebar-logo-text { display:none; }
+.sidebar-nav { flex:1; overflow-y:auto; padding:.8rem 0; }
+.nav-section { padding:.4rem .8rem .2rem; font-size:.62rem; font-weight:600; color:rgba(255,255,255,.3); text-transform:uppercase; letter-spacing:1px; }
+.sidebar.collapsed .nav-section { display:none; }
+.nav-item { display:flex; align-items:center; gap:12px; padding:.7rem 1.2rem; color:rgba(255,255,255,.65); font-size:.85rem; cursor:pointer; transition:.15s; border-radius:0; position:relative; white-space:nowrap; }
+.nav-item:hover { background:rgba(255,255,255,.07); color:#fff; }
+.nav-item.active { background:rgba(255,111,0,.2); color:#fff; border-right:3px solid var(--saffron); }
+.nav-item i { font-size:1rem; width:20px; text-align:center; flex-shrink:0; }
+.nav-item span { overflow:hidden; }
+.sidebar.collapsed .nav-item span { display:none; }
+.nav-badge { margin-left:auto; background:var(--saffron); color:#fff; font-size:.6rem; font-weight:700; padding:1px 6px; border-radius:10px; flex-shrink:0; }
+.sidebar.collapsed .nav-badge { display:none; }
+.sidebar-user { border-top:1px solid rgba(255,255,255,.08); padding:1rem 1.2rem; display:flex; align-items:center; gap:10px; flex-shrink:0; }
+.user-avatar-sm { width:36px; height:36px; border-radius:50%; background:var(--saffron); display:flex; align-items:center; justify-content:center; font-weight:700; font-size:.8rem; color:#fff; flex-shrink:0; }
+.sidebar-user-info { overflow:hidden; }
+.sidebar-user-info .u-name { font-size:.82rem; font-weight:600; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sidebar-user-info .u-role { font-size:.7rem; color:rgba(255,255,255,.5); }
+.sidebar.collapsed .sidebar-user-info { display:none; }
+.main-content { margin-left:var(--sidebar-w); display:flex; flex-direction:column; min-height:100vh; transition:.3s; }
+.main-content.expanded { margin-left:72px; }
+.topbar { height:var(--topbar-h); background:#fff; border-bottom:1px solid var(--border); display:flex; align-items:center; padding:0 1.5rem; gap:1rem; position:sticky; top:0; z-index:50; box-shadow:0 1px 8px rgba(26,35,126,.06); }
+.topbar-toggle { width:36px; height:36px; border:none; background:transparent; color:var(--text2); font-size:1.1rem; border-radius:8px; display:flex; align-items:center; justify-content:center; transition:.15s; }
+.topbar-toggle:hover { background:var(--bg); color:var(--navy); }
+.topbar-title { font-family:'Poppins',sans-serif; font-size:1.15rem; font-weight:600; color:var(--navy); flex:1; }
+.topbar-right { display:flex; align-items:center; gap:12px; }
+.topbar-time { font-size:.8rem; color:var(--text2); background:var(--bg); padding:.35rem .8rem; border-radius:20px; }
+.topbar-notif { position:relative; width:38px; height:38px; border:none; background:var(--bg); border-radius:10px; display:flex; align-items:center; justify-content:center; color:var(--text2); font-size:1rem; transition:.15s; }
+.topbar-notif:hover { background:var(--border); color:var(--navy); }
+.notif-dot { position:absolute; top:6px; right:6px; width:8px; height:8px; background:var(--saffron); border-radius:50%; border:2px solid #fff; }
+.topbar-avatar { width:38px; height:38px; border-radius:10px; background:var(--navy); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:700; font-size:.85rem; cursor:pointer; }
+.page-content { flex:1; padding:1.5rem; }
+.card { background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:1.5rem; }
+.card-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:1.2rem; }
+.card-title { font-family:'Poppins',sans-serif; font-size:1rem; font-weight:600; color:var(--navy); display:flex; align-items:center; gap:.5rem; }
+.card-title i { color:var(--saffron); }
+.stat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1rem; margin-bottom:1.5rem; }
+.stat-card { background:#fff; border-radius:var(--radius); padding:1.2rem 1.4rem; box-shadow:var(--shadow); border-left:4px solid var(--navy); display:flex; align-items:center; gap:1rem; }
+.stat-card.saffron { border-color:var(--saffron); }
+.stat-card.green { border-color:var(--green); }
+.stat-card.danger { border-color:var(--danger); }
+.stat-card.info { border-color:var(--info); }
+.stat-icon { width:44px; height:44px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.2rem; flex-shrink:0; }
+.stat-card .stat-icon { background:rgba(26,35,126,.08); color:var(--navy); }
+.stat-card.saffron .stat-icon { background:rgba(255,111,0,.1); color:var(--saffron); }
+.stat-card.green .stat-icon { background:rgba(46,125,50,.1); color:var(--green); }
+.stat-card.danger .stat-icon { background:rgba(198,40,40,.1); color:var(--danger); }
+.stat-card.info .stat-icon { background:rgba(2,119,189,.1); color:var(--info); }
+.stat-info { min-width:0; }
+.stat-num { font-family:'Poppins',sans-serif; font-size:1.6rem; font-weight:700; color:var(--text); line-height:1; }
+.stat-label { font-size:.75rem; color:var(--text2); margin-top:.2rem; }
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:.85rem; }
+th { background:var(--bg); color:var(--text2); font-weight:600; font-size:.75rem; text-transform:uppercase; letter-spacing:.5px; padding:.7rem 1rem; text-align:left; }
+td { padding:.75rem 1rem; border-bottom:1px solid var(--border); color:var(--text); vertical-align:middle; }
+tr:last-child td { border:none; }
+tr:hover td { background:rgba(26,35,126,.02); }
+.badge { display:inline-flex; align-items:center; gap:.3rem; padding:.25rem .7rem; border-radius:20px; font-size:.72rem; font-weight:600; }
+.badge-success { background:#E8F5E9; color:#2E7D32; }
+.badge-danger { background:#FFEBEE; color:#C62828; }
+.badge-warning { background:#FFF8E1; color:#F57F17; }
+.badge-info { background:#E3F2FD; color:#0277BD; }
+.badge-navy { background:#E8EAF6; color:#1A237E; }
+.badge-saffron { background:#FFF3E0; color:#E65100; }
+.badge-gray { background:#F5F5F5; color:#616161; }
+.btn { display:inline-flex; align-items:center; gap:.4rem; padding:.5rem 1rem; border-radius:8px; font-size:.84rem; font-weight:500; border:none; transition:.15s; cursor:pointer; }
+.btn-primary { background:var(--navy); color:#fff; }
+.btn-primary:hover { background:var(--navy-light); }
+.btn-saffron { background:var(--saffron); color:#fff; }
+.btn-saffron:hover { background:var(--saffron-light); }
+.btn-success { background:var(--green); color:#fff; }
+.btn-success:hover { background:var(--green-light); }
+.btn-danger { background:var(--danger); color:#fff; }
+.btn-outline { background:transparent; color:var(--navy); border:1.5px solid var(--navy); }
+.btn-outline:hover { background:var(--navy); color:#fff; }
+.btn-sm { padding:.35rem .75rem; font-size:.78rem; }
+.btn-icon { width:32px; height:32px; padding:0; justify-content:center; border-radius:8px; }
+.form-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:1rem; }
+.field { margin-bottom:1rem; }
+.field label { display:block; font-size:.78rem; font-weight:500; color:var(--text2); margin-bottom:.4rem; }
+.field input, .field select, .field textarea { width:100%; padding:.6rem .9rem; border:1.5px solid var(--border); border-radius:8px; font-size:.87rem; transition:.15s; color:var(--text); background:#fff; }
+.field input:focus, .field select:focus, .field textarea:focus { outline:none; border-color:var(--navy); box-shadow:0 0 0 3px rgba(26,35,126,.08); }
+.field textarea { resize:vertical; min-height:80px; }
+.tabs { display:flex; gap:.3rem; background:var(--bg); padding:.3rem; border-radius:10px; margin-bottom:1.5rem; flex-wrap:wrap; }
+.tab-btn { padding:.45rem 1rem; border:none; background:transparent; border-radius:8px; font-size:.82rem; font-weight:500; color:var(--text2); transition:.15s; cursor:pointer; white-space:nowrap; }
+.tab-btn.active { background:#fff; color:var(--navy); box-shadow:var(--shadow); font-weight:600; }
+.modal-overlay { position:fixed; inset:0; background:rgba(10,15,50,.5); backdrop-filter:blur(4px); z-index:1000; display:none; align-items:center; justify-content:center; padding:1rem; }
+.modal-overlay.open { display:flex; }
+.modal { background:#fff; border-radius:16px; padding:2rem; max-width:600px; width:100%; max-height:90vh; overflow-y:auto; animation:fadeUp .25s ease; }
+.modal-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:1.5rem; }
+.modal-title { font-family:'Poppins',sans-serif; font-size:1.1rem; font-weight:600; color:var(--navy); }
+.modal-close { width:32px; height:32px; border:none; background:var(--bg); border-radius:8px; display:flex; align-items:center; justify-content:center; color:var(--text2); font-size:1rem; }
+.modal-close:hover { background:var(--border); color:var(--danger); }
+.toast-container { position:fixed; bottom:1.5rem; right:1.5rem; z-index:2000; display:flex; flex-direction:column; gap:.5rem; }
+.toast { background:#fff; border-radius:10px; padding:.8rem 1.2rem; box-shadow:0 4px 20px rgba(0,0,0,.15); display:flex; align-items:center; gap:.8rem; font-size:.85rem; min-width:260px; animation:fadeUp .3s ease; border-left:4px solid var(--green); }
+.toast.error { border-color:var(--danger); }
+.toast.warning { border-color:var(--warning); }
+.toast.info { border-color:var(--info); }
+.cal-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
+.cal-head { text-align:center; font-size:.7rem; font-weight:600; color:var(--text2); padding:.3rem; }
+.cal-day { aspect-ratio:1; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:.78rem; font-weight:500; cursor:default; }
+.cal-day.present { background:#E8F5E9; color:#2E7D32; }
+.cal-day.absent { background:#FFEBEE; color:#C62828; }
+.cal-day.late { background:#FFF8E1; color:#F57F17; }
+.cal-day.empty { background:transparent; }
+.cal-day.today { box-shadow:0 0 0 2px var(--navy); }
+.ring-wrap { position:relative; display:inline-flex; align-items:center; justify-content:center; }
+.ring-label { position:absolute; text-align:center; }
+.ring-pct { font-family:'Poppins',sans-serif; font-size:1.1rem; font-weight:700; color:var(--navy); }
+.ring-sub { font-size:.65rem; color:var(--text2); }
+.notice-card { background:#fff; border-radius:10px; padding:1rem 1.2rem; margin-bottom:.8rem; border-left:4px solid var(--navy); box-shadow:var(--shadow); }
+.notice-card.urgent { border-color:var(--danger); }
+.notice-card.exam { border-color:var(--saffron); }
+.notice-card.holiday { border-color:var(--green); }
+.notice-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:.4rem; }
+.notice-title { font-family:'Poppins',sans-serif; font-size:.9rem; font-weight:600; color:var(--text); }
+.notice-meta { font-size:.75rem; color:var(--text2); margin-top:.3rem; display:flex; gap:1rem; flex-wrap:wrap; }
+.pulse-dot { width:8px; height:8px; border-radius:50%; background:var(--danger); animation:pulse 1.5s infinite; display:inline-block; margin-right:.3rem; }
+.faculty-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1rem; }
+.faculty-card { background:#fff; border-radius:var(--radius); padding:1.2rem; text-align:center; box-shadow:var(--shadow); transition:.2s; }
+.faculty-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); }
+.faculty-avatar { width:64px; height:64px; border-radius:50%; margin:0 auto .8rem; display:flex; align-items:center; justify-content:center; font-family:'Poppins',sans-serif; font-size:1.3rem; font-weight:700; color:#fff; }
+.faculty-name { font-family:'Poppins',sans-serif; font-size:.88rem; font-weight:600; color:var(--text); }
+.faculty-subj { font-size:.75rem; color:var(--text2); margin-top:.2rem; }
+.leave-timeline { position:relative; padding-left:2rem; }
+.leave-timeline::before { content:''; position:absolute; left:.7rem; top:0; bottom:0; width:2px; background:var(--border); }
+.leave-item { position:relative; margin-bottom:1.2rem; }
+.leave-dot { position:absolute; left:-1.45rem; top:.3rem; width:12px; height:12px; border-radius:50%; background:var(--navy); border:2px solid #fff; box-shadow:0 0 0 2px var(--navy); }
+.leave-dot.approved { background:var(--green); box-shadow:0 0 0 2px var(--green); }
+.leave-dot.rejected { background:var(--danger); box-shadow:0 0 0 2px var(--danger); }
+.leave-dot.pending { background:var(--warning); box-shadow:0 0 0 2px var(--warning); }
+.report-header { background:linear-gradient(135deg,var(--navy),var(--navy-light)); color:#fff; border-radius:10px 10px 0 0; padding:1.5rem; text-align:center; }
+.grade-A { color:var(--green); font-weight:700; }
+.grade-B { color:var(--info); font-weight:700; }
+.grade-C { color:var(--warning); font-weight:700; }
+.grade-F { color:var(--danger); font-weight:700; }
+.tt-grid { display:grid; grid-template-columns:80px repeat(6,1fr); gap:4px; }
+.tt-cell { padding:.5rem; border-radius:6px; font-size:.72rem; text-align:center; background:var(--bg); }
+.tt-cell.head { background:var(--navy); color:#fff; font-weight:600; font-size:.7rem; }
+.bar-chart { display:flex; align-items:flex-end; gap:6px; height:120px; padding:0 .5rem; }
+.bar-col { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; height:100%; justify-content:flex-end; }
+.bar { width:100%; border-radius:4px 4px 0 0; transition:.5s; min-width:20px; }
+.bar-label { font-size:.65rem; color:var(--text2); }
+.bar-val { font-size:.7rem; font-weight:600; color:var(--text2); }
+@keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+@keyframes pulse { 0%,100% { transform:scale(1); opacity:1; } 50% { transform:scale(1.4); opacity:.7; } }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+.page-anim { animation:fadeIn .3s ease; }
+.search-box { position:relative; }
+.search-box input { padding-left:2.2rem; }
+.search-box i { position:absolute; left:.7rem; top:50%; transform:translateY(-50%); color:var(--text3); font-size:.85rem; }
+.event-dot { width:6px; height:6px; border-radius:50%; display:inline-block; margin:0 1px; }
+.events-list .ev-item { display:flex; align-items:center; gap:.8rem; padding:.6rem 0; border-bottom:1px solid var(--border); }
+.ev-date { width:40px; height:40px; border-radius:8px; background:var(--navy); color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:.65rem; font-weight:700; flex-shrink:0; }
+.ev-date span { font-size:1rem; line-height:1; }
+@media(max-width:768px) {
+  .sidebar { transform:translateX(-100%); }
+  .sidebar.mobile-open { transform:translateX(0); }
+  .main-content { margin-left:0 !important; }
+  .login-left { display:none; }
+  .login-right { width:100%; }
+  .stat-grid { grid-template-columns:1fr 1fr; }
+}
+.section-divider { height:1px; background:var(--border); margin:1.5rem 0; }
+.empty-state { text-align:center; padding:3rem 1rem; color:var(--text2); }
+.empty-state i { font-size:3rem; margin-bottom:1rem; color:var(--border); }
+.page-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem; }
+.page-header h2 { font-family:'Poppins',sans-serif; font-size:1.4rem; font-weight:700; color:var(--navy); }
+.radio-group { display:flex; gap:.5rem; flex-wrap:wrap; }
+.radio-btn input { display:none; }
+.radio-btn label { padding:.3rem .8rem; border:1.5px solid var(--border); border-radius:20px; font-size:.78rem; cursor:pointer; transition:.15s; display:block; }
+.radio-btn input:checked + label { background:var(--navy); color:#fff; border-color:var(--navy); }
+.radio-btn input.present:checked + label { background:var(--green); border-color:var(--green); }
+.radio-btn input.absent:checked + label { background:var(--danger); border-color:var(--danger); }
+.radio-btn input.late:checked + label { background:var(--warning); border-color:var(--warning); }
+</style>
+</head>
+<body>
+
+<div id="loginPage">
+  <div class="login-left">
+    <div class="kv-logo-wrap">
+      <svg class="kv-shield" viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M60 4L8 24V70C8 100 30 126 60 136C90 126 112 100 112 70V24L60 4Z" fill="#1A237E"/>
+        <path d="M60 4L8 24V70C8 100 30 126 60 136C90 126 112 100 112 70V24L60 4Z" stroke="#FF6F00" stroke-width="3"/>
+        <path d="M60 10L14 28V70C14 97 34 121 60 130C86 121 106 97 106 70V28L60 10Z" fill="#283593"/>
+        <path d="M32 50H52V90H44V74H40V90H32V50Z" fill="#FF6F00"/>
+        <path d="M54 50H62C72 50 80 56 80 70C80 84 72 90 62 90H54V50Z" fill="none"/>
+        <path d="M62 58H62C67 58 72 62 72 70C72 78 67 82 62 82H62V58Z" fill="#FF6F00"/>
+        <circle cx="60" cy="22" r="5" fill="#FF6F00"/>
+        <path d="M50 15L60 8L70 15" stroke="#FF6F00" stroke-width="1.5" fill="none"/>
+        <rect x="16" y="105" width="88" height="4" rx="2" fill="#FF6F00" opacity="0.6"/>
+        <rect x="25" y="112" width="70" height="3" rx="1.5" fill="#FFA000" opacity="0.5"/>
+      </svg>
+      <div style="color:rgba(255,255,255,.7);font-size:.75rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:.3rem;">PM SHRI</div>
+      <div class="login-school-name">Kendriya Vidyalaya<br>Mandsaur</div>
+      <div class="login-school-sub">Mandsaur, Madhya Pradesh | CBSE Affiliated</div>
+      <div class="login-motto">तत्त्वमसि</div>
+      <div class="login-motto-eng">"That Thou Art" — Chandogya Upanishad</div>
+      <div class="login-stats">
+        <div class="login-stat"><div class="login-stat-num">880</div><div class="login-stat-label">Students</div></div>
+        <div class="login-stat"><div class="login-stat-num">31</div><div class="login-stat-label">Staff</div></div>
+        <div class="login-stat"><div class="login-stat-num">1–12</div><div class="login-stat-label">Classes</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="login-right">
+    <div class="login-card">
+      <h2>Welcome Back</h2>
+      <p>Sign in to your school portal</p>
+      <div id="loginError" class="login-error"><i class="fa fa-exclamation-circle"></i> Invalid credentials. Please try again.</div>
+      <div class="form-group">
+        <label>Login As</label>
+        <select id="loginRole">
+          <option value="principal">Principal</option>
+          <option value="teacher" selected>Teacher</option>
+          <option value="student">Student</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="loginUser" placeholder="Enter username" value="teacher1">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPass" placeholder="Enter password" value="kvm2024">
+      </div>
+      <button class="btn-login" id="loginBtn" onclick="doLogin()"><i class="fa fa-sign-in-alt"></i> Sign In</button>
+      <div class="demo-creds">
+        <h4>Demo Credentials</h4>
+        <div class="demo-row"><span class="demo-role">Principal</span><span>principal / kvm2024</span></div>
+        <div class="demo-row"><span class="demo-role">Teacher</span><span>teacher1 / kvm2024</span></div>
+        <div class="demo-row"><span class="demo-role">Student</span><span>student1 / kvm2024</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="app" style="display:none;flex-direction:row;">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <svg viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M60 4L8 24V70C8 100 30 126 60 136C90 126 112 100 112 70V24L60 4Z" fill="#283593" stroke="#FF6F00" stroke-width="3"/>
+        <path d="M32 50H52V90H44V74H40V90H32V50Z" fill="#FF6F00"/>
+        <path d="M54 50H62C72 50 80 56 80 70C80 84 72 90 62 90H54V50ZM62 58H62C67 58 72 62 72 70C72 78 67 82 62 82H62V58Z" fill="#FF6F00"/>
+      </svg>
+      <div class="sidebar-logo-text">
+        <div class="school-name">KV Mandsaur</div>
+        <div class="school-sub">PM SHRI · CBSE</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav" id="sidebarNav"></nav>
+    <div class="sidebar-user" id="sidebarUser"></div>
+  </aside>
+  <div class="main-content" id="mainContent">
+    <div class="topbar">
+      <button class="topbar-toggle" onclick="toggleSidebar()"><i class="fa fa-bars"></i></button>
+      <div class="topbar-title" id="topbarTitle">Dashboard</div>
+      <div class="topbar-right">
+        <div class="topbar-time" id="topbarTime"></div>
+        <button class="topbar-notif" onclick="showToast('3 new notifications','info')"><i class="fa fa-bell"></i><div class="notif-dot"></div></button>
+        <div class="topbar-avatar" id="topbarAvatar" onclick="navigate('settings')"></div>
+      </div>
+    </div>
+    <div class="page-content" id="pageContent"></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalBox">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle"></div>
+      <button class="modal-close" onclick="closeModal()"><i class="fa fa-times"></i></button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div class="toast-container" id="toastContainer"></div>
+
+<script>
+// ============================================================
+// BACKEND URL — Yahan change karo agar port alag ho
+// ============================================================
+const BACKEND = 'http://localhost:3000';
+
+// ============================================================
+// DB — localStorage (dashboard display ke liye cache)
+// ============================================================
+const DB = {
+  _data: {},
+  get(k){ return this._data[k] || null; },
+  set(k,v){ this._data[k] = v; },
+  init(k,v){ if(!this._data[k]) this._data[k] = v; }
+};
+
+let currentUser = null;
+let sidebarCollapsed = false;
+const today = new Date();
+function fmtDate(d){ const dd=String(d.getDate()).padStart(2,'0'),mm=String(d.getMonth()+1).padStart(2,'0'),yy=d.getFullYear(); return `${yy}-${mm}-${dd}`; }
+function isoToDisplay(d){ if(!d) return ''; const p=d.split('-'); return `${p[2]}/${p[1]}/${p[0]}`; }
+
+// ============================================================
+// LOGIN — Backend se
+// ============================================================
+function doLogin(){
+  const role = document.getElementById('loginRole').value;
+  const user = document.getElementById('loginUser').value.trim();
+  const pass = document.getElementById('loginPass').value.trim();
+  const err  = document.getElementById('loginError');
+  const btn  = document.getElementById('loginBtn');
+
+  err.style.display = 'none';
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Signing in...';
+
+  fetch(BACKEND + '/api/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username: user, password: pass, role: role })
+  })
+  .then(function(res){ return res.json(); })
+  .then(function(data){
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa fa-sign-in-alt"></i> Sign In';
+    if(data.success){
+      currentUser = data.user;
+      err.style.display = 'none';
+      loadAllData().then(function(){ launchApp(); });
+    } else {
+      err.style.display = 'block';
+    }
+  })
+  .catch(function(){
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa fa-sign-in-alt"></i> Sign In';
+    err.style.display = 'block';
+    err.innerHTML = '<i class="fa fa-exclamation-circle"></i> Cannot connect to server. Make sure node server.js is running!';
+  });
+}
+
+document.getElementById('loginPass').addEventListener('keydown', function(e){ if(e.key==='Enter') doLogin(); });
+
+// ============================================================
+// LOAD ALL DATA FROM BACKEND
+// ============================================================
+async function loadAllData(){
+  try {
+    const [students, teachers, notices, assignments, examMarks, leaves, events, attendance] = await Promise.all([
+      fetch(BACKEND+'/api/students').then(r=>r.json()),
+      fetch(BACKEND+'/api/teachers').then(r=>r.json()),
+      fetch(BACKEND+'/api/notices').then(r=>r.json()),
+      fetch(BACKEND+'/api/assignments').then(r=>r.json()),
+      fetch(BACKEND+'/api/exammarks').then(r=>r.json()),
+      fetch(BACKEND+'/api/leaves').then(r=>r.json()),
+      fetch(BACKEND+'/api/events').then(r=>r.json()),
+      fetch(BACKEND+'/api/attendance').then(r=>r.json()),
+    ]);
+    DB.set('students', students);
+    DB.set('teachers', teachers);
+    DB.set('notices', notices);
+    DB.set('assignments', assignments);
+    DB.set('examMarks', examMarks);
+    DB.set('leaves', leaves);
+    DB.set('events', events);
+    DB.set('attendance', attendance);
+  } catch(e) {
+    console.error('Data load error:', e);
+  }
+}
+
+async function refreshData(type){
+  try {
+    const map = {
+      students:    '/api/students',
+      teachers:    '/api/teachers',
+      notices:     '/api/notices',
+      assignments: '/api/assignments',
+      examMarks:   '/api/exammarks',
+      leaves:      '/api/leaves',
+      events:      '/api/events',
+      attendance:  '/api/attendance',
+    };
+    if(map[type]){
+      const data = await fetch(BACKEND+map[type]).then(r=>r.json());
+      DB.set(type, data);
+    }
+  } catch(e){ console.error(e); }
+}
+
+// ============================================================
+// APP LAUNCH
+// ============================================================
+function launchApp(){
+  document.getElementById('loginPage').style.display='none';
+  document.getElementById('app').style.display='flex';
+  buildSidebar();
+  updateSidebarUser();
+  startClock();
+  navigate('dashboard');
+}
+
+function doLogout(){
+  currentUser=null;
+  document.getElementById('loginPage').style.display='flex';
+  document.getElementById('app').style.display='none';
+}
+
+// ============================================================
+// SIDEBAR
+// ============================================================
+const NAV_ITEMS = {
+  principal:[
+    {section:'Main'},
+    {id:'dashboard',icon:'fa-home',label:'Dashboard'},
+    {id:'attendance',icon:'fa-calendar-check',label:'Attendance'},
+    {section:'Academics'},
+    {id:'assignments',icon:'fa-tasks',label:'Assignments'},
+    {id:'exammarks',icon:'fa-graduation-cap',label:'Exam Marks'},
+    {id:'timetable',icon:'fa-clock',label:'Timetable'},
+    {section:'School'},
+    {id:'notices',icon:'fa-bullhorn',label:'Notice Board'},
+    {id:'faculty',icon:'fa-chalkboard-teacher',label:'Faculty'},
+    {id:'students',icon:'fa-users',label:'Students'},
+    {id:'events',icon:'fa-calendar-alt',label:'Events'},
+    {id:'leaves',icon:'fa-calendar-minus',label:'Leave Management',badge:'pendingLeaves'},
+    {section:'Account'},
+    {id:'settings',icon:'fa-cog',label:'Settings'},
+    {id:'logout',icon:'fa-sign-out-alt',label:'Logout'},
+  ],
+  teacher:[
+    {section:'Main'},
+    {id:'dashboard',icon:'fa-home',label:'Dashboard'},
+    {id:'attendance',icon:'fa-calendar-check',label:'Attendance'},
+    {section:'Academics'},
+    {id:'assignments',icon:'fa-tasks',label:'Assignments'},
+    {id:'exammarks',icon:'fa-graduation-cap',label:'Exam Marks'},
+    {id:'timetable',icon:'fa-clock',label:'Timetable'},
+    {section:'School'},
+    {id:'notices',icon:'fa-bullhorn',label:'Notice Board'},
+    {id:'faculty',icon:'fa-chalkboard-teacher',label:'Faculty'},
+    {id:'students',icon:'fa-users',label:'Students'},
+    {id:'events',icon:'fa-calendar-alt',label:'Events'},
+    {id:'leaves',icon:'fa-calendar-minus',label:'Leave Management',badge:'pendingLeaves'},
+    {section:'Account'},
+    {id:'settings',icon:'fa-cog',label:'Settings'},
+    {id:'logout',icon:'fa-sign-out-alt',label:'Logout'},
+  ],
+  student:[
+    {section:'Main'},
+    {id:'dashboard',icon:'fa-home',label:'Dashboard'},
+    {id:'myattendance',icon:'fa-calendar-check',label:'My Attendance'},
+    {section:'Academics'},
+    {id:'assignments',icon:'fa-tasks',label:'Assignments'},
+    {id:'exammarks',icon:'fa-graduation-cap',label:'My Report Card'},
+    {id:'timetable',icon:'fa-clock',label:'Timetable'},
+    {section:'School'},
+    {id:'notices',icon:'fa-bullhorn',label:'Notice Board'},
+    {id:'faculty',icon:'fa-chalkboard-teacher',label:'Faculty'},
+    {id:'events',icon:'fa-calendar-alt',label:'Events'},
+    {id:'leaves',icon:'fa-calendar-minus',label:'Leave Management'},
+    {section:'Account'},
+    {id:'settings',icon:'fa-cog',label:'Settings'},
+    {id:'logout',icon:'fa-sign-out-alt',label:'Logout'},
+  ],
+};
+
+function getPendingLeavesCount(){
+  const leaves=DB.get('leaves')||[];
+  if(currentUser.role==='principal') return leaves.filter(l=>l.principalApproval==='pending').length;
+  if(currentUser.role==='teacher') return leaves.filter(l=>l.type==='student'&&l.teacherApproval==='pending').length;
+  return 0;
+}
+
+function buildSidebar(){
+  const nav=document.getElementById('sidebarNav');
+  const items=NAV_ITEMS[currentUser.role]||[];
+  const pending=getPendingLeavesCount();
+  nav.innerHTML=items.map(it=>{
+    if(it.section) return `<div class="nav-section">${it.section}</div>`;
+    const badge=it.badge&&pending>0?`<span class="nav-badge">${pending}</span>`:'';
+    return `<div class="nav-item" data-id="${it.id}" onclick="navClick('${it.id}')"><i class="fa ${it.icon}"></i><span>${it.label}</span>${badge}</div>`;
+  }).join('');
+}
+
+function updateSidebarUser(){
+  const u=document.getElementById('sidebarUser');
+  const avatar=currentUser.name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase();
+  u.innerHTML=`<div class="user-avatar-sm">${avatar}</div><div class="sidebar-user-info"><div class="u-name">${currentUser.name}</div><div class="u-role" style="text-transform:capitalize">${currentUser.role}</div></div>`;
+  document.getElementById('topbarAvatar').textContent=avatar;
+}
+
+let currentPage='';
+function navClick(id){ if(id==='logout'){ doLogout(); return; } navigate(id); }
+function navigate(id){
+  currentPage=id;
+  document.querySelectorAll('.nav-item').forEach(el=>el.classList.toggle('active',el.dataset.id===id));
+  const labels={'dashboard':'Dashboard','attendance':'Attendance','myattendance':'My Attendance','assignments':'Assignments','exammarks':'Exam Marks','notices':'Notice Board','faculty':'Faculty','students':'Students','leaves':'Leave Management','timetable':'Timetable','events':'Events','settings':'Settings'};
+  document.getElementById('topbarTitle').textContent=labels[id]||id;
+  renderPage(id);
+  closeModal();
+}
+
+function toggleSidebar(){
+  sidebarCollapsed=!sidebarCollapsed;
+  document.getElementById('sidebar').classList.toggle('collapsed',sidebarCollapsed);
+  document.getElementById('mainContent').classList.toggle('expanded',sidebarCollapsed);
+}
+
+function startClock(){
+  function tick(){
+    const now=new Date();
+    const opts={timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true};
+    const dopts={timeZone:'Asia/Kolkata',day:'2-digit',month:'short',year:'numeric'};
+    const el=document.getElementById('topbarTime');
+    if(el) el.textContent=`${now.toLocaleDateString('en-IN',dopts)} · ${now.toLocaleTimeString('en-IN',opts)}`;
+  }
+  tick(); setInterval(tick,1000);
+}
+
+function showToast(msg,type='success'){
+  const c=document.getElementById('toastContainer');
+  const icons={success:'fa-check-circle',error:'fa-times-circle',warning:'fa-exclamation-triangle',info:'fa-info-circle'};
+  const colors={success:'var(--green)',error:'var(--danger)',warning:'var(--warning)',info:'var(--info)'};
+  const t=document.createElement('div');
+  t.className=`toast ${type}`; t.style.borderColor=colors[type];
+  t.innerHTML=`<i class="fa ${icons[type]}" style="color:${colors[type]}"></i><span>${msg}</span>`;
+  c.appendChild(t); setTimeout(()=>t.remove(),3500);
+}
+
+function openModal(title,html){ document.getElementById('modalTitle').textContent=title; document.getElementById('modalBody').innerHTML=html; document.getElementById('modalOverlay').classList.add('open'); }
+function closeModal(){ document.getElementById('modalOverlay').classList.remove('open'); }
+function getInitials(name){ return name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase(); }
+function getGrade(pct){ if(pct>=91)return'A+'; if(pct>=81)return'A'; if(pct>=71)return'B+'; if(pct>=61)return'B'; if(pct>=51)return'C'; if(pct>=41)return'D'; if(pct>=33)return'E'; return'F'; }
+function gradeClass(g){ if('A+ A'.includes(g))return'grade-A'; if('B+ B'.includes(g))return'grade-B'; if('C D E'.includes(g))return'grade-C'; return'grade-F'; }
+function avatarColors(){ return['#1A237E','#2E7D32','#FF6F00','#0277BD','#6A1B9A','#C62828','#E65100','#880E4F','#37474F','#4E342E']; }
+function getAvatarColor(i){ return avatarColors()[i%avatarColors().length]; }
+function daysBetween(d1,d2){ return Math.round((new Date(d2)-new Date(d1))/86400000); }
+function getGreeting(){ const h=new Date().getHours(); if(h<12)return'Morning'; if(h<17)return'Afternoon'; return'Evening'; }
+
+function renderPage(id){
+  const fns={'dashboard':renderDashboard,'attendance':renderAttendance,'myattendance':renderMyAttendance,'assignments':renderAssignments,'exammarks':renderExamMarks,'notices':renderNotices,'faculty':renderFaculty,'students':renderStudents,'leaves':renderLeaves,'timetable':renderTimetable,'events':renderEvents,'settings':renderSettings};
+  if(fns[id]) fns[id]();
+}
+
+// ───── DASHBOARD ─────
+function renderDashboard(){
+  const students=DB.get('students')||[];
+  const teachers=DB.get('teachers')||[];
+  const leaves=DB.get('leaves')||[];
+  const notices=DB.get('notices')||[];
+  const att=DB.get('attendance')||{};
+  const todayAtt=att[fmtDate(today)]||{};
+  const presentToday=Object.values(todayAtt).filter(v=>v==='present').length;
+  const totalMarked=Object.keys(todayAtt).length;
+  const attPct=totalMarked?Math.round(presentToday/totalMarked*100):0;
+  const pendingLeaves=leaves.filter(l=>l.status==='pending').length;
+  let statsHtml='';
+  if(currentUser.role==='principal'||currentUser.role==='teacher'){
+    statsHtml=`<div class="stat-grid">
+      <div class="stat-card"><div class="stat-icon"><i class="fa fa-users"></i></div><div class="stat-info"><div class="stat-num">${students.length}</div><div class="stat-label">Total Students</div></div></div>
+      <div class="stat-card saffron"><div class="stat-icon"><i class="fa fa-chalkboard-teacher"></i></div><div class="stat-info"><div class="stat-num">${teachers.length}</div><div class="stat-label">Total Teachers</div></div></div>
+      <div class="stat-card green"><div class="stat-icon"><i class="fa fa-calendar-check"></i></div><div class="stat-info"><div class="stat-num">${attPct}%</div><div class="stat-label">Today's Attendance</div></div></div>
+      <div class="stat-card danger"><div class="stat-icon"><i class="fa fa-calendar-minus"></i></div><div class="stat-info"><div class="stat-num">${pendingLeaves}</div><div class="stat-label">Pending Leaves</div></div></div>
+      <div class="stat-card info"><div class="stat-icon"><i class="fa fa-bullhorn"></i></div><div class="stat-info"><div class="stat-num">${notices.length}</div><div class="stat-label">Notices Posted</div></div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fa fa-graduation-cap"></i></div><div class="stat-info"><div class="stat-num">24</div><div class="stat-label">Total Classes</div></div></div>
+    </div>`;
+  } else {
+    let present=0,total=0;
+    Object.values(att).forEach(day=>{ if(day[currentUser.id]){ total++; if(day[currentUser.id]==='present') present++; } });
+    const myPct=total?Math.round(present/total*100):0;
+    const myLeaves=leaves.filter(l=>l.applicant===currentUser.id);
+    const myAssign=(DB.get('assignments')||[]).filter(a=>a.class===currentUser.class&&a.section===currentUser.section);
+    statsHtml=`<div class="stat-grid">
+      <div class="stat-card green"><div class="stat-icon"><i class="fa fa-calendar-check"></i></div><div class="stat-info"><div class="stat-num">${myPct}%</div><div class="stat-label">My Attendance</div></div></div>
+      <div class="stat-card saffron"><div class="stat-icon"><i class="fa fa-tasks"></i></div><div class="stat-info"><div class="stat-num">${myAssign.length}</div><div class="stat-label">Assignments</div></div></div>
+      <div class="stat-card"><div class="stat-icon"><i class="fa fa-calendar-minus"></i></div><div class="stat-info"><div class="stat-num">${myLeaves.filter(l=>l.status==='pending').length}</div><div class="stat-label">Pending Leaves</div></div></div>
+      <div class="stat-card info"><div class="stat-icon"><i class="fa fa-graduation-cap"></i></div><div class="stat-info"><div class="stat-num">Class ${currentUser.class}${currentUser.section}</div><div class="stat-label">My Class</div></div></div>
+    </div>`;
+  }
+  const weekAtt=[];
+  for(let i=5;i>=0;i--){
+    const d=new Date(today); d.setDate(d.getDate()-(d.getDay()||7)+1+i);
+    if(d.getDay()===0)continue;
+    const dayData=att[fmtDate(d)]||{};
+    const vals=Object.values(dayData);
+    const pct=vals.length?Math.round(vals.filter(v=>v==='present').length/vals.length*100):Math.floor(70+Math.random()*25);
+    weekAtt.push({label:['Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()-1]||'Sat',pct});
+  }
+  const bars=weekAtt.map(w=>`<div class="bar-col"><div class="bar-val">${w.pct}%</div><div class="bar" style="height:${w.pct}%;background:${w.pct>=80?'var(--green)':w.pct>=60?'var(--saffron)':'var(--danger)'};"></div><div class="bar-label">${w.label}</div></div>`).join('');
+  const recentNotices=(DB.get('notices')||[]).slice(0,3).map(n=>`<div style="display:flex;gap:.8rem;padding:.6rem 0;border-bottom:1px solid var(--border);align-items:flex-start;"><div style="width:8px;height:8px;border-radius:50%;background:${n.category==='urgent'?'var(--danger)':n.category==='exam'?'var(--saffron)':'var(--navy)'};margin-top:.4rem;flex-shrink:0;"></div><div><div style="font-size:.83rem;font-weight:500;">${n.title}</div><div style="font-size:.72rem;color:var(--text2);">${isoToDisplay(n.date)}</div></div></div>`).join('');
+  const recentLeaves=(DB.get('leaves')||[]).slice(0,4).map(l=>`<div style="display:flex;gap:.8rem;padding:.5rem 0;border-bottom:1px solid var(--border);align-items:center;"><div class="user-avatar-sm" style="width:30px;height:30px;font-size:.65rem;background:${l.type==='teacher'?'var(--navy)':'var(--saffron)'};">${getInitials(l.name)}</div><div style="flex:1;min-width:0;"><div style="font-size:.8rem;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${l.name}</div><div style="font-size:.7rem;color:var(--text2);">${isoToDisplay(l.fromDate)} → ${isoToDisplay(l.toDate)}</div></div><span class="badge badge-${l.status==='approved'?'success':l.status==='rejected'?'danger':'warning'}">${l.status}</span></div>`).join('');
+  document.getElementById('pageContent').innerHTML=`<div class="page-anim">
+    <div class="page-header"><h2>Good ${getGreeting()}, ${currentUser.name.split(' ')[0]}! 👋</h2><div style="font-size:.82rem;color:var(--text2);">${today.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div></div>
+    ${statsHtml}
+    <div style="display:grid;grid-template-columns:1fr 340px;gap:1rem;">
+      <div class="card"><div class="card-header"><div class="card-title"><i class="fa fa-chart-bar"></i> Weekly Attendance Trend</div></div><div class="bar-chart" style="height:150px;">${bars}</div></div>
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div class="card"><div class="card-header"><div class="card-title"><i class="fa fa-bullhorn"></i> Recent Notices</div><button class="btn btn-sm btn-outline" onclick="navigate('notices')">View All</button></div>${recentNotices||'<p style="color:var(--text2);font-size:.83rem;">No notices</p>'}</div>
+        <div class="card"><div class="card-header"><div class="card-title"><i class="fa fa-calendar-minus"></i> Leave Requests</div><button class="btn btn-sm btn-outline" onclick="navigate('leaves')">View All</button></div>${recentLeaves||'<p style="color:var(--text2);font-size:.83rem;">No requests</p>'}</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ───── ATTENDANCE ─────
+function renderAttendance(){
+  const students=DB.get('students')||[];
+  const classes=[...new Set(students.map(s=>s.class))].sort((a,b)=>+a-+b);
+  document.getElementById('pageContent').innerHTML=`<div class="page-anim">
+    <div class="page-header"><h2>Attendance Management</h2></div>
+    <div class="card" style="margin-bottom:1rem;">
+      <div class="form-row">
+        <div class="field"><label>Class</label><select id="attClass" onchange="loadRoster()">${classes.map(c=>`<option value="${c}">Class ${c}</option>`).join('')}</select></div>
+        <div class="field"><label>Section</label><select id="attSection" onchange="loadRoster()"><option>A</option><option>B</option></select></div>
+        <div class="field"><label>Date</label><input type="date" id="attDate" value="${fmtDate(today)}" max="${fmtDate(today)}" onchange="loadRoster()"></div>
+      </div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+        <button class="btn btn-success" onclick="markAllPresent()"><i class="fa fa-check-double"></i> Mark All Present</button>
+        <button class="btn btn-primary" onclick="saveAttendance()"><i class="fa fa-save"></i> Save Attendance</button>
+        <button class="btn btn-outline" onclick="exportAttendanceCSV()"><i class="fa fa-download"></i> Export CSV</button>
+      </div>
+    </div>
+    <div class="card">
+      <div id="attSummary" style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;"></div>
+      <div id="rosterTable"></div>
+    </div>
+  </div>`;
+  loadRoster();
+}
+
+function loadRoster(){
+  const cls=document.getElementById('attClass').value;
+  const sec=document.getElementById('attSection').value;
+  const date=document.getElementById('attDate').value;
+  const students=(DB.get('students')||[]).filter(s=>s.class===cls&&s.section===sec);
+  const att=DB.get('attendance')||{};
+  const dayAtt=att[date]||{};
+  if(!students.length){ document.getElementById('rosterTable').innerHTML='<div class="empty-state"><i class="fa fa-users"></i><p>No students in this class/section</p></div>'; return; }
+  const rows=students.map((s,i)=>{
+    const status=dayAtt[s.id]||'present';
+    return `<tr><td>${s.rollNo}</td><td><div style="display:flex;align-items:center;gap:.7rem;"><div style="width:32px;height:32px;border-radius:50%;background:${getAvatarColor(i)};display:flex;align-items:center;justify-content:center;color:#fff;font-size:.7rem;font-weight:700;">${getInitials(s.name)}</div>${s.name}</div></td><td>${s.gender}</td>
+      <td><div class="radio-group">
+        <div class="radio-btn"><input type="radio" class="present" name="att_${s.id}" id="p_${s.id}" value="present" ${status==='present'?'checked':''}><label for="p_${s.id}">Present</label></div>
+        <div class="radio-btn"><input type="radio" class="absent" name="att_${s.id}" id="a_${s.id}" value="absent" ${status==='absent'?'checked':''}><label for="a_${s.id}">Absent</label></div>
+        <div class="radio-btn"><input type="radio" class="late" name="att_${s.id}" id="l_${s.id}" value="late" ${status==='late'?'checked':''}><label for="l_${s.id}">Late</label></div>
+      </div></td></tr>`;
+  }).join('');
+  document.getElementById('rosterTable').innerHTML=`<div class="table-wrap"><table><thead><tr><th>Roll</th><th>Student Name</th><th>Gender</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  const vals=students.map(s=>dayAtt[s.id]||'present');
+  const p=vals.filter(v=>v==='present').length, a=vals.filter(v=>v==='absent').length, l=vals.filter(v=>v==='late').length;
+  const pct=vals.length?Math.round(p/vals.length*100):0;
+  document.getElementById('attSummary').innerHTML=`<span class="badge badge-success">Present: ${p}</span><span class="badge badge-danger">Absent: ${a}</span><span class="badge badge-warning">Late: ${l}</span><span class="badge badge-navy">${pct}% Attendance</span>`;
+}
+
+function markAllPresent(){ document.querySelectorAll('input[type=radio][value=present]').forEach(r=>r.checked=true); showToast('All students marked Present'); }
+
+function saveAttendance(){
+  const cls=document.getElementById('attClass').value;
+  const sec=document.getElementById('attSection').value;
+  const date=document.getElementById('attDate').value;
+  const students=(DB.get('students')||[]).filter(s=>s.class===cls&&s.section===sec);
+  const records={};
+  students.forEach(s=>{ const sel=document.querySelector(`input[name=att_${s.id}]:checked`); if(sel) records[s.id]=sel.value; });
+  fetch(BACKEND+'/api/attendance',{ method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({date,records}) })
+  .then(r=>r.json()).then(()=>{ showToast('Attendance saved!'); refreshData('attendance'); }).catch(()=>showToast('Save failed','error'));
+}
+
+function exportAttendanceCSV(){
+  const cls=document.getElementById('attClass').value, sec=document.getElementById('attSection').value, date=document.getElementById('attDate').value;
+  const students=(DB.get('students')||[]).filter(s=>s.class===cls&&s.section===sec);
+  const att=DB.get('attendance')||{}, dayAtt=att[date]||{};
+  let csv='Roll No,Name,Gender,Status\n';
+  students.forEach(s=>{ csv+=`${s.rollNo},${s.name},${s.gender},${dayAtt[s.id]||'present'}\n`; });
+  const a=document.createElement('a'); a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv); a.download=`Attendance_${cls}${sec}_${date}.csv`; a.click();
+  showToast('CSV downloaded!');
+}
+
+// ───── MY ATTENDANCE ─────
+function renderMyAttendance(){
+  const att=DB.get('attendance')||{};
+  let present=0,absent=0,late=0,total=0;
+  Object.keys(att).sort().forEach(d=>{ const v=att[d][currentUser.id]; if(v){ total++; if(v==='present')present++; else if(v==='absent')absent++; else late++; } });
+  const pct=total?Math.round(present/total*100):0;
+  const m=today.getMonth(), y=today.getFullYear();
+  const firstDay=new Date(y,m,1).getDay(), daysInMonth=new Date(y,m+1,0).getDate();
+  const dows=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  let calCells=dows.map(d=>`<div class="cal-head">${d}</div>`).join('');
+  for(let i=0;i<firstDay;i++) calCells+=`<div class="cal-day empty"></div>`;
+  for(let d=1;d<=daysInMonth;d++){
+    const dt=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const v=att[dt]?.[currentUser.id];
+    const cls=v==='present'?'present':v==='absent'?'absent':v==='late'?'late':'empty';
+    calCells+=`<div class="cal-day ${cls}${d===today.getDate()?' today':''}">${d}</div>`;
+  }
+  const r=40, circ=2*Math.PI*r, dash=circ*(pct/100), ringColor=pct>=75?'var(--green)':pct>=60?'var(--saffron)':'var(--danger)';
+  document.getElementById('pageContent').innerHTML=`<div class="page-anim">
+    <div class="page-header"><h2>My Attendance</h2></div>
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:start;">
+      <div class="card" style="text-align:center;min-width:180px;">
+        <div class="ring-wrap"><svg width="120" height="120" viewBox="0 0 100 100"><circle cx="50" cy="50" r="${r}" fill="none" stroke="var(--border)" stroke-width="10"/><circle cx="50" cy="50" r="${r}" fill="none" stroke="${ringColor}" stroke-width="10" stroke-dasharray="${dash} ${circ}" stroke-dashoffset="${circ/4}" stroke-linecap="round"/></svg><div class="ring-label"><div class="ring-pct">${pct}%</div><div class="ring-sub">Present</div></div></div>
+        <div style="display:flex;flex-direction:column;gap:.5rem;margin-top:1rem;">
+          <div class="badge badge-success" style="justify-content:space-between;"><span>Present</span><strong>${present}</strong></div>
+          <div class="badge badge-danger" style="justify-content:space-between;"><span>Absent</span><strong>${absent}</strong></div>
+          <div class="badge badge-warning" style="justify-content:space-between;"><span>Late</span><strong>${late}</strong></div>
+          <div class="badge badge-navy" style="justify-content:space-between;"><span>Total Days</span><strong>${total}</strong></div>
+        </div>
+        ${pct<75?`<div style="margin-top:1rem;background:#FFEBEE;border-radius:8px;padding:.7rem;font-size:.75rem;color:var(--danger);"><i class="fa fa-exclamation-triangle"></i> Attendance below 75%!</div>`:''}
+      </div>
+      <div class="card"><div class="card-header"><div class="card-title"><i class="fa fa-calendar"></i> Monthly Calendar</div></div><div class="cal-grid">${calCells}</div></div>
+    </div>
+  </div>`;
+}
+
+// ───── ASSIGNMENTS ─────
+function renderAssignments(){
+  const assigns=DB.get('assignments')||[];
+  const isStudent=currentUser.role==='student';
+  const isTeacher=currentUser.role==='teacher'||currentUser.role==='principal';
+  let myAssigns=assigns;
+  if(isStudent) myAssigns=assigns.filter(a=>a.class===currentUser.class&&a.section===currentUser.section);
+  const cards=myAssigns.map(a=>{
+    const due=new Date(a.dueDate), daysLeft=daysBetween(today,due), isOverdue=daysLeft<0;
+    const studentMark=a.marks?a.marks[currentUser.id]:null;
+    let statusBadge='';
+    if(isStudent){ statusBadge=studentMark!=null?`<span class="badge badge-success">Graded: ${studentMark}/${a.maxMarks}</span>`:isOverdue?`<span class="badge badge-danger">Overdue</span>`:`<span class="badge badge-warning">Pending (${daysLeft}d left)</span>`; }
+    const submittedCount=Object.keys(a.marks||{}).filter(k=>a.marks[k]!=null).length;
+    return `<div class="card" style="margin-bottom:1rem;border-left:4px solid ${isOverdue?'var(--danger)':daysLeft<=3?'var(--saffron)':'var(--navy)'};">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;flex-wrap:wrap;">
+        <div style="flex:1;"><div style="display:flex;align-items:center;gap:.5rem;margin-bottom:.3rem;"><span class="badge badge-navy">${a.subject}</span><span class="badge badge-gray">Class ${a.class}${a.section}</span>${statusBadge}</div>
+        <div style="font-family:'Poppins',sans-serif;font-size:1rem;font-weight:600;">${a.title}</div>
+        <div style="font-size:.8rem;color:var(--text2);margin-top:.3rem;">${a.description}</div>
+        <div style="font-size:.75rem;color:var(--text3);margin-top:.4rem;"><i class="fa fa-calendar"></i> Due: ${isoToDisplay(a.dueDate)} | Max: ${a.maxMarks}</div>
+        ${isTeacher?`<div style="font-size:.75rem;color:var(--text2);margin-top:.2rem;"><i class="fa fa-check-circle" style="color:var(--green)"></i> ${submittedCount} students graded</div>`:''}
+        </div>
+        ${isTeacher?`<div style="display:flex;gap:.4rem;"><button class="btn btn-sm btn-saffron" onclick="openGradeModal('${a.id}')"><i class="fa fa-pen"></i> Grade</button><button class="btn btn-sm btn-outline" onclick="deleteAssignment('${a.id}')"><i class="fa fa-trash"></i></button></div>`:''}
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('pageContent').innerHTML=`<div class="page-anim">
+    <div class="page-header"><h2>Assignments</h2>${isTeacher?`<button class="btn btn-primary" onclick="openAddAssignmentModal()"><i class="fa fa-plus"></i> New Assignment</button>`:''}</div>
+    ${myAssigns.length?cards:`<div class="empty-state"><i class="fa fa-tasks"></i><h3>No Assignments Yet</h3></div>`}
+  </div>`;
+}
+
+function openAddAssignmentModal(){
+  openModal('Add New Assignment',`
+    <div class="field"><label>Title</label><input type="text" id="aTitle" placeholder="Chapter 5 Exercise"></div>
+    <div class="form-row"><div class="field"><label>Subject</label><input type="text" id="aSubject"></div><div class="field"><label>Max Marks</label><input type="number" id="aMax" value="20"></div></div>
+    <div class="form-row"><div class="field"><label>Class</label><select id="aClass">${[...Array(12)].map((_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}</select></div><div class="field"><label>Section</label><select id="aSection"><option>A</option><option>B</option></select></div><div class="field"><label>Due Date</label><input type="date" id="aDue" value="${fmtDate(new Date(today.getTime()+7*86400000))}"></div></div>
+    <div class="field"><label>Description</label><textarea id="aDesc"></textarea></div>
+    <div style="display:flex;gap:.5rem;"><button class="btn btn-primary" onclick="saveAssignment()"><i class="fa fa-save"></i> Post</button><button class="btn btn-outline" onclick="closeModal()">Cancel</button></div>`);
+}
+
+function saveAssignment(){
+  const title=document.getElementById('aTitle').value.trim();
+  if(!title){ showToast('Enter title','error'); return; }
+  fetch(BACKEND+'/api/assignments',{ method:'POST', headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({title,subject:document.getElementById('aSubject').value,class:document.getElementById('aClass').value,section:document.getElementById('aSection').value,dueDate:document.getElementById('aDue').value,description:document.getElementById('aDesc').value,maxMarks:+document.getElementById('aMax').value,postedBy:currentUser.id})
+  }).then(r=>r.json()).then(()=>{ refreshData('assignments').then(()=>{ closeModal(); renderAssignments(); showToast('Assignment posted!'); }); }).catch(()=>showToast('Error','error'));
+}
+
+function deleteAssignment(id){
+  if(!confirm('Delete this assignment?')) return;
+  fetch(BACKEND+'/api/assignments/'+id,{method:'DELETE'}).then(()=>{ refreshData('assignments').then(()=>{ renderAssignments(); showToast('Deleted','warning'); }); });
+}
+
+function openGradeModal(id){
+  const a=(DB.get('assignments')||[]).find(x=>x.id===id);
+  const students=(DB.get('students')||[]).filter(s=>s.class===a.class&&s.section===a.section);
+  const rows=students.map(s=>`<div style="display:flex;align-items:center;gap:.8rem;padding:.5rem 0;border-bottom:1px solid var(--border);"><div style="flex:1;font-size:.85rem;">${s.name}</div><input type="number" id="mk_${s.id}" value="${a.marks&&a.marks[s.id]!=null?a.marks[s.id]:''}" min="0" max="${a.maxMarks}" style="width:70px;padding:.3rem .5rem;border:1.5px solid var(--border);border-radius:6px;font-size:.85rem;text-align:center;"><span style="font-size:.75rem;color:var(--text2);">/${a.maxMarks}</span></div>`).join('');
+  openModal(`Grade: ${a.title}`,`<div style="margin-bottom:1rem;">${rows}</div><button class="btn btn-primary" onclick="saveGrades('${id}')"><i class="fa fa-save"></i> Save Marks</button>`);
+}
+
+function saveGrades(id){
+  const a=(DB.get('assignments')||[]).find(x=>x.id===id);
+  const students=(DB.get('students')||[]).filter(s=>s.class===a.class&&s.section===a.section);
+  const marks={};
+  students.forEach(s=>{ const v=document.getElementById('mk_'+s.id)?.value; if(v!=='') marks[s.id]=+v; });
+  fetch(BACKEND+'/api/assignments/'+id+'/marks',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({marks})})
+  .then(r=>r.json()).then(()=>{ refreshData('assignments').then(()=>{ closeModal(); renderAssignments(); showToast('Marks saved!'); }); }).catch(()=>showToast('Error','error'));
+}
+
+// ───── EXAM MARKS ─────
+function renderExamMarks(){
+  if(currentUser.role==='student'){ renderStudentReportCard(); return; }
+  const exams=DB.get('examMarks')||[], students=DB.get('students')||[];
+  const examCards=exams.map(e=>{
+    const classStudents=students.filter(s=>s.class===e.class&&s.section===e.section);
+    const marks=classStudents.map(s=>({s,m:e.marks[s.id]})).filter(x=>x.m!=null);
+    const avg=marks.length?Math.round(marks.reduce((a,x)=>a+x.m,0)/marks.length):0;
+    const top=[...marks].sort((a,b)=>b.m-a.m)[0];
+    return `<div class="card" style="margin-bottom:1rem;">
+      <div class="card-header"><div class="card-title"><i class="fa fa-graduation-cap"></i> ${e.exam} — ${e.subject} (Class ${e.class}${e.section})</div>
+      <button class="btn btn-sm btn-saffron" onclick="openEnterMarksModal('${e.id}')"><i class="fa fa-pen"></i> Edit Marks</button></div>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;">
+        <span class="badge badge-navy">Max: ${e.maxMarks}</span><span class="badge badge-success">Avg: ${avg}</span>${top?`<span class="badge badge-saffron">Top: ${top.s.name} (${top.m})</span>`:''}
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Student</th><th>Marks</th><th>%</th><th>Grade</th><th>Status</th></tr></thead><tbody>
+        ${classStudents.map(s=>{ const m=e.marks[s.id]; const pct=m!=null?Math.round(m/e.maxMarks*100):null; const g=pct!=null?getGrade(pct):'—';
+          return `<tr><td>${s.name}</td><td>${m!=null?m:'—'}/${e.maxMarks}</td><td>${pct!=null?pct+'%':'—'}</td><td class="${gradeClass(g)}">${g}</td><td>${m!=null?(pct>=33?'<span class="badge badge-success">Pass</span>':'<span class="badge badge-danger">Fail</span>'):'<span class="badge badge-gray">Pending</span>'}</td></tr>`;
+        }).join('')}
+      </tbody></table></div>
+    </div>`;
+  }).join('');
+  document.getElementById('pageContent').innerHTML=`<div class="page-anim"><div class="page-header"><h2>Exam Marks</h2><button class="btn btn-primary" onclick="openAddExamModal()"><i class="fa fa-plus"></i> Add Exam Entry</button></div>${exams.length?examCards:`<div class="empty-state"><i class="fa fa-graduation-cap"></i><h3>No Exam Records</h3></div>`}</div>`;
+}
+
+function renderStudentReportCard(){
+  const exams=DB.get('examMarks')||[];
+  const myExams=exams.filter(e=>e.class===currentUser.class&&e.section===currentUser.section);
+  const subjects=[...new Set(myExams.map(e=>e.subject))];
+  const examTypes=[...new Set(myExams.map(e=>e.exam))];
+  let totalObtained=0,totalMax=0;
+  myExams.forEach(e=>{ const m=e.marks[currentUser.id]; if(m!=null){totalObtained+=m;totalMax+=e.maxMarks;} });
+  const overallPct=totalMax?Math.round(totalObtained/totalMax*100):0;
+  const overallGrade=getGrade(overallPct);
+  const subjectRows=subjects.map(subj=>{
+    const entries=examTypes.map(et=>{ const entry=myExams.find(e=>e.subject===subj&&e.exam===et); if(!entry) return '<td>—</td><td>—</td>'; const m=entry.marks[currentUser.id]; const pct=m!=null?Math.round(m/entry.maxMarks*100):null; return `<td>${m!=null?m+'/'+entry.maxMarks:'—'}</td><td class="${gradeClass(pct!=null?getGrade(pct):'')}">${pct!=null?getGrade(pct):'—'}</td>`; }).join('');
+    return `<tr><td style="font-weight:500;">${subj}</td>${entries}</tr>`;
+  }).join('');
+  document.getElementById('pageContent').innerHTML=`<div class="page-anim"><div class="page-header"><h2>My Report Card</h2><button class="btn btn-outline" onclick="window.print()"><i class="fa fa-print"></i> Print</button></div>
+    <div class="card" style="max-width:700px;"><div class="report-header"><div style="font-family:'Poppins',sans-serif;font-size:1rem;font-weight:700;">PM SHRI Kendriya Vidyalaya Mandsaur</div><div style="display:flex;justify-content:space-between;margin-top:1rem;font-size:.85rem;flex-wrap:wrap;gap:.5rem;"><div>Name: <strong>${currentUser.name}</strong></div><div>Class: <strong>${currentUser.class}-${currentUser.section}</strong></div><div>Overall: <strong class="${gradeClass(overallGrade)}" style="font-size:1.2rem;">${overallGrade} (${overallPct}%)</strong></div></div></div>
+    <div class="table-wrap" style="margin-top:1rem;"><table><thead><tr><th>Subject</th>${examTypes.map(et=>`<th colspan="2">${et}</th>`).join('')}</tr><tr><th></th>${examTypes.map(()=>'<th>Marks</th><th>Grade</th>').join('')}</tr></thead><tbody>${subjectRows||'<tr><td colspan="10" style="text-align:center;padding:2rem;color:var(--text2);">No exam records yet</td></tr>'}</tbody></table></div>
+    <div style="margin-top:1.5rem;padding:1rem;background:var(--bg);border-radius:8px;display:flex;gap:2rem;flex-wrap:wrap;"><div><div style="font-size:.75rem;color:var(--text2);">Total</div><div style="font-family:'Poppins',sans-serif;font-size:1.3rem;font-weight:700;">${totalObtained}/${totalMax}</div></div><div><div style="font-size:.75rem;color:var(--text2);">Percentage</div><div style="font-family:'Poppins',sans-serif;font-size:1.3rem;font-weight:700;">${overallPct}%</div></div><div><div style="font-size:.75rem;color:var(--text2);">Grade</div><div style="font-family:'Poppins',sans-serif;font-size:1.3rem;font-weight:700;" class="${gradeClass(overallGrade)}">${overallGrade}</div></div><div><div style="font-size:.75rem;color:var(--text2);">Result</div><div style="font-family:'Poppins',sans-serif;font-size:1.3rem;font-weight:700;" class="${overallPct>=33?'grade-A':'grade-F'}">${overallPct>=33?'PASS':'FAIL'}</div></div></div>
+    </div></div>`;
+}
+
+function openAddExamModal(){
+  openModal('Add Exam Entry',`
+    <div class="form-row"><div class="field"><label>Exam Type</label><select id="exType"><option>Unit Test 1</option><option>Unit Test 2</option><option>Half Yearly</option><option>Annual</option></select></div><div class="field"><label>Subject</label><input type="text" id="exSubj"></div></div>
+    <div class="form-row"><div class="field"><label>Class</label><select id="exClass">${[...Array(12)].map((_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}</select></div><div class="field"><label>Section</label><select id="exSec"><option>A</option><option>B</option></select></div><div class="field"><label>Max Marks</label><input type="number" id="exMax" value="80"></div></div>
+    <button class="btn btn-primary" onclick="createExamEntry()"><i class="fa fa-save"></i> Create</button>`);
+}
+
+function createExamEntry(){
+  const subj=document.getElementById('exSubj').value.trim();
+  if(!subj){showToast('Enter subject','error');return;}
+  fetch(BACKEND+'/api/exammarks',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({exam:document.getElementById('exType').value,class:document.getElementById('exClass').value,section:document.getElementById('exSec').value,subject:subj,maxMarks:+document.getElementById('exMax').value,postedBy:currentUser.id})})
+  .then(r=>r.json()).then(data=>{ refreshData('examMarks').then(()=>{ closeModal(); renderExamMarks(); showToast('Exam entry created!'); if(data.exam) setTimeout(()=>openEnterMarksModal(data.exam.id),300); }); });
+}
+
+function openEnterMarksModal(id){
+  const e=(DB.get('examMarks')||[]).find(x=>x.id===id);
+  if(!e)return;
+  const students=(DB.get('students')||[]).filter(s=>s.class===e.class&&s.section===e.section);
+  const rows=students.map(s=>`<div style="display:flex;align-items:center;gap:.8rem;padding:.5rem 0;border-bottom:1px solid var(--border);"><div style="flex:1;font-size:.85rem;">${s.name}</div><input type="number" id="em_${s.id}" value="${e.marks&&e.marks[s.id]!=null?e.marks[s.id]:''}" min="0" max="${e.maxMarks}" style="width:70px;padding:.3rem .5rem;border:1.5px solid var(--border);border-radius:6px;font-size:.85rem;text-align:center;"><span style="font-size:.75rem;color:var(--text2);">/${e.maxMarks}</span></div>`).join('');
+  openModal(`Marks: ${e.subject} — ${e.exam}`,`<div style="margin-bottom:1rem;">${rows}</div><button class="btn btn-primary" onclick="saveExamMarks('${id}')"><i class="fa fa-save"></i> Save Marks</button>`);
+}
+
+function saveExamMarks(id){
+  const e=(DB.get('examMarks')||[]).find(x=>x.id===id);
+  const students=(DB.get('students')||[]).filter(s=>s.class===e.class&&s.section===e.section);
+  const marks={};
+  students.forEach(s=>{ const v=document.getElementById('em_'+s.id)?.value; if(v!=='') marks[s.id]=+v; });
+  fetch(BACKEND+'/api/exammarks/'+id+'/marks',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({marks})})
+  .then(r=>r.json()).then(()=>{ refreshData('examMarks').then(()=>{ closeModal(); renderExamMarks(); showToast('Marks saved!'); }); }).catch(()=>showToast('Error','error'));
+}
+
+// ───── NOTICES ─────
+function renderNotices(){
+  const notices=(DB.get('notices')||[]).sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||(b.date>a.date?1:-1));
+  const catColors={urgent:'danger',exam:'saffron',holiday:'success',general:'navy'};
+  const canPost=currentUser.role!=='student';
+  const cards=notices.map(n=>`<div class="notice-card ${n.category}">
+    <div class="notice-header"><div style="display:flex;align-items:center;gap:.5rem;">${n.category==='urgent'?'<span class="pulse-dot"></span>':''}${n.pinned?'<i class="fa fa-thumbtack" style="color:var(--navy);font-size:.8rem;"></i>':''}<div class="notice-title">${n.title}</div></div>
+    <div style="display:flex;gap:.4rem;align-items:center;"><span class="badge badge-${catColors[n.category]||'navy'}">${n.category}</span>${canPost?`<button class="btn btn-icon btn-sm" style="color:var(--danger);background:transparent;border:none;" onclick="deleteNotice('${n.id}')"><i class="fa fa-trash"></i></button>`:''}</div></div>
+    <p style="font-size:.83rem;color:var(--text2);line-height:1.6;">${n.content}</p>
+    <div class="notice-meta"><span><i class="fa fa-calendar"></i> ${isoToDisplay(n.date)}</span><span><i class="fa fa-user"></i> ${n.postedBy}</span></div>
+  </div>`).join('');
+  document.getElementById('pageContent').innerHTML=`<div class="page-anim">
+    <div class="page-header"><h2>Notice Board</h2>${canPost?`<button class="btn btn-primary" onclick="openPostNoticeModal()"><i class="fa fa-plus"></i> Post Notice</button>`:''}</div>
+    <div id="noticeList">${cards||'<div class="empty-state"><i class="fa fa-bullhorn"></i><h3>No Notices</h3></div>'}</div>
+  </div>`;
+}
+
+function openPostNoticeModal(){
+  openModal('Post New Notice',`
+    <div class="field"><label>Title</label><input type="text" id="nTitle"></div>
+    <div class="form-row"><div class="field"><label>Category</label><select id="nCat"><option value="general">General</option><option value="exam">Exam</option><option value="holiday">Holiday</option><option value="urgent">Urgent</option></select></div><div class="field"><label>Target</label><select id="nTarget"><option value="all">Everyone</option><option value="students">Students</option><option value="teachers">Teachers</option></select></div></div>
+    <div class="field"><label>Content</label><textarea id="nContent" style="min-height:100px;"></textarea></div>
+    <div class="field"><label><input type="checkbox" id="nPin"> Pin this notice</label></div>
+    <div style="display:flex;gap:.5rem;"><button class="btn btn-primary" onclick="postNotice()"><i class="fa fa-paper-plane"></i> Post</button><button class="btn btn-outline" onclick="closeModal()">Cancel</button></div>`);
+}
+
+function postNotice(){
+  const title=document.getElementById('nTitle').value.trim();
+  if(!title){showToast('Enter title','error');return;}
+  fetch(BACKEND+'/api/notices',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title,category:document.getElementById('nCat').value,target:document.getElementById('nTarget').value,content:document.getElementById('nContent').value,pinned:document.getElementById('nPin').checked,postedBy:currentUser.name})})
+  .then(r=>r.json()).then(()=>{ refreshData('notices').then(()=>{ closeModal(); renderNotices(); showToast('Notice posted!'); }); }).catch(()=>showToast('Error','error'));
+}
+
+function deleteNotice(id){
+  if(!confirm('Delete this notice?')) return;
+  fetch(BACKEND+'/api/notices/'+id,{method:'DELETE'}).then(()=>{ refreshData('notices').then(()=>{ renderNotices(); showToast('Deleted','warning'); }); });
+}
+
+// ───── FACULTY ─────
+function renderFaculty(){
+  const teachers=DB.get('teachers')||[];
+  const canEdit=currentUser.role==='principal';
+  const cards=teachers.map((t,i)=>`<div class="faculty-card">
+    <div class="faculty-avatar" style="background:${t.color||getAvatarColor(i)};">${getInitials(t.name)}</div>
+    <div class="faculty-name">${t.name}</div><div class="faculty-subj">${t.subject}</div>
+    <div style="margin-top:.5rem;"><span class="badge badge-navy" style="font-size:.65rem;">Incharge: ${t.classIncharge}</span></div>
+    <div style="margin-top:.8rem;display:flex;gap:.4rem;justify-content:center;">
+      <button class="btn btn-sm btn-outline" onclick="openFacultyModal('${t.id}')"><i class="fa fa-eye"></i> Profile</button>
+      ${canEdit?`<button class="btn btn-sm btn-danger" onclick="deleteFaculty('${t.id}')"><i class="fa fa-trash"></i></button>`:''}
+    </div>
+  </div>`).join('');
+  document.getElementById('pageContent').innerHTML=`<div class="page-anim">
+    <div class="page-header"><h2>Faculty Directory</h2>${canEdit?`<button class="btn btn-primary" onclick="openAddFacultyModal()"><i class="fa fa-plus"></i> Add Faculty</button>`:''}</div>
+    <div class="faculty-grid">${cards}</div>
+  </div>`;
+}
+
+function openFacultyModal(id){
+  const t=(DB.get('teachers')||[]).find(x=>x.id===id); if(!t)return;
+  openModal(t.name,`<div style="text-align:center;margin-bottom:1.5rem;"><div style="width:80px;height:80px;border-radius:50%;background:${t.color};display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:700;color:#fff;margin:0 auto .8rem;">${getInitials(t.name)}</div><div style="font-family:'Poppins',sans-serif;font-size:1.1rem;font-weight:600;">${t.name}</div><span class="badge badge-navy">${t.subject}</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;">
+      <div style="background:var(--bg);border-radius:8px;padding:.7rem;"><div style="font-size:.7rem;color:var(--text2);">Qualification</div><div style="font-size:.85rem;font-weight:500;">${t.qualification}</div></div>
+      <div style="background:var(--bg);border-radius:8px;padding:.7rem;"><div style="font-size:.7rem;color:var(--text2);">Experience</div><div style="font-size:.85rem;font-weight:500;">${t.exp}</div></div>
+      <div style="background:var(--bg);border-radius:8px;padding:.7rem;"><div style="font-size:.7rem;color:var(--text2);">Contact</div><div style="font-size:.85rem;font-weight:500;">${t.contact}</div></div>
+      <div style="background:var(--bg);border-radius:8px;padding:.7rem;"><div style="font-size:.7rem;color:var(--text2);">Class Incharge</div><div style="font-size:.85rem;font-weight:500;">Class ${t.classIncharge}</div></div>
+    </div>`);
+}
+
+function openAddFacultyModal(){
+  openModal('Add New Faculty',`
+    <div class="field"><label>Full Name</label><input type="text" id="fName"></div>
+    <div class="form-row"><div class="field"><label>Subject</label><input type="text" id="fSubj"></div><div class="field"><label>Experience</label><input type="text" id="fExp" placeholder="e.g. 5 years"></div></div>
+    <div class="field"><label>Qualification</label><input type="text" id="fQual"></div>
+    <div class="form-row"><div class="field"><label>Contact</label><input type="text" id="fContact"></div><div class="field"><label>Class Incharge</label><input type="text" id="fClass" placeholder="e.g. 8-A"></div></div>
+    <div style="display:flex;gap:.5rem;margin-top:.5rem;"><button class="btn btn-primary" onclick="saveFaculty()"><i class="fa fa-save"></i> Add Faculty</button><button class="btn btn-outline" onclick="closeModal()">Cancel</button></div>`);
+}
+
+function saveFaculty(){
+  const name=document.getElementById('fName').value.trim(); if(!name){showToast('Enter name','error');return;}
+  const colors=avatarColors(), teachers=DB.get('teachers')||[];
+  fetch(BACKEND+'/api/teachers',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,subject:document.getElementById('fSubj').value,qualification:document.getElementById('fQual').value,exp:document.getElementById('fExp').value,contact:document.getElementById('fContact').value,classIncharge:document.getElementById('fClass').value,color:colors[teachers.length%colors.length]})})
+  .then(r=>r.json()).then(()=>{ refreshData('teachers').then(()=>{ closeModal(); renderFaculty(); showToast('Faculty added!'); }); });
+}
+
+function deleteFaculty(id){
+  if(!confirm('Remove this faculty?'))return;
+  fetch(BACKEND+'/api/teachers/'+id,{method:'DELETE'}).then(()=>{ refreshData('teachers').then(()=>{ renderFaculty(); showToast('Removed','warning'); }); });
+}
+
+// ───── STUDENTS ─────
+function renderStudents(){
+  const students=DB.get('students')||[];
+  const classes=[...new Set(students.map(s=>s.class))].sort((a,b)=>+a-+b);
+  const rows=students.map((s,i)=>`<tr><td><div style="display:flex;align-items:center;gap:.7rem;"><div style="width:30px;height:30px;border-radius:50%;background:${getAvatarColor(i)};display:flex;align-items:center;justify-content:center;color:#fff;font-size:.65rem;font-weight:700;">${getInitials(s.name)}</div>${s.name}</div></td><td>${s.rollNo}</td><td>Class ${s.class}–${s.section}</td><td>${s.gender}</td><td>${s.parent}</td><td>${s.contact}</td><td><button class="btn btn-sm btn-outline" onclick="openStudentModal('${s.id}')"><i class="fa fa-eye"></i></button></td></tr>`).join('');
+  document.getElementById('pageContent').innerHTML=`<div class="page-anim">
+    <div class="page-header"><h2>Student Directory</h2>${currentUser.role==='principal'?`<button class="btn btn-primary" onclick="openAddStudentModal()"><i class="fa fa-plus"></i> Add Student</button>`:''}</div>
+    <div class="card" style="margin-bottom:1rem;">
+      <div style="display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;">
+        <div class="search-box"><i class="fa fa-search"></i><input type="text" id="stuSearch" placeholder="Search student..." oninput="filterStudents()" style="padding:.45rem .45rem .45rem 2rem;border:1.5px solid var(--border);border-radius:8px;width:220px;"></div>
+        <select id="stuClass" onchange="filterStudents()" style="padding:.45rem .7rem;border:1.5px solid var(--border);border-radius:8px;"><option value="">All Classes</option>${classes.map(c=>`<option value="${c}">Class ${c}</option>`).join('')}</select>
+        <span class="badge badge-navy" id="stuCount">${students.length} students</span>
+      </div>
+    </div>
+    <div class="card"><div class="table-wrap"><table id="stuTable"><thead><tr><th>Name</th><th>Roll</th><th>Class</th><th>Gender</th><th>Parent</th><th>Contact</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></div>
+  </div>`;
+}
+
+function filterStudents(){
+  const q=(document.getElementById('stuSearch').value||'').toLowerCase();
+  const cls=document.getElementById('stuClass').value;
+  const students=DB.get('students')||[];
+  const filtered=students.filter(s=>(!q||s.name.toLowerCase().includes(q)||s.rollNo.includes(q))&&(!cls||s.class===cls));
+  document.getElementById('stuCount').textContent=filtered.length+' students';
+  document.querySelector('#stuTable tbody').innerHTML=filtered.map((s,i)=>`<tr><td><div style="display:flex;align-items:center;gap:.7rem;"><div style="width:30px;height:30px;border-radius:50%;background:${getAvatarColor(i)};display:flex;align-items:center;justify-content:center;color:#fff;font-size:.65rem;font-weight:700;">${getInitials(s.name)}</div>${s.name}</div></td><td>${s.rollNo}</td><td>Class ${s.class}–${s.section}</td><td>${s.gender}</td><td>${s.parent}</td><td>${s.contact}</td><td><button class="btn btn-sm btn-outline" onclick="openStudentModal('${s.id}')"><i class="fa fa-eye"></i></button></td></tr>`).join('');
+}
+
+function openStudentModal(id){
+  const s=(DB.get('students')||[]).find(x=>x.id===id); if(!s)return;
+  const att=DB.get('attendance')||{}; let present=0,total=0;
+  Object.values(att).forEach(day=>{ if(day[id]){total++;if(day[id]==='present')present++;} });
+  const pct=total?Math.round(present/total*100):0;
+  openModal(s.name,`<div style="display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1rem;"><div style="width:60px;height:60px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;font-weight:700;">${getInitials(s.name)}</div><div><div style="font-size:.75rem;color:var(--text2);">Class ${s.class}-${s.section} | Roll: ${s.rollNo}</div><div style="font-size:.75rem;color:var(--text2);">DOB: ${isoToDisplay(s.dob)}</div></div></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;">
+      <div style="background:var(--bg);border-radius:8px;padding:.7rem;"><div style="font-size:.7rem;color:var(--text2);">Parent</div><div style="font-size:.85rem;font-weight:500;">${s.parent}</div></div>
+      <div style="background:var(--bg);border-radius:8px;padding:.7rem;"><div style="font-size:.7rem;color:var(--text2);">Contact</div><div style="font-size:.85rem;font-weight:500;">${s.contact}</div></div>
+      <div style="background:${pct>=75?'#E8F5E9':'#FFEBEE'};border-radius:8px;padding:.7rem;"><div style="font-size:.7rem;color:var(--text2);">Attendance</div><div style="font-size:1.2rem;font-weight:700;color:${pct>=75?'var(--green)':'var(--danger)'};">${pct}%</div></div>
+      <div style="background:var(--bg);border-radius:8px;padding:.7rem;"><div style="font-size:.7rem;color:var(--text2);">Present/Total</div><div style="font-size:1.2rem;font-weight:700;">${present}/${total}</div></div>
+    </div>`);
+}
+
+function openAddStudentModal(){
+  openModal('Add New Student',`
+    <div class="form-row"><div class="field"><label>Full Name</label><input type="text" id="stName"></div><div class="field"><label>Roll No</label><input type="text" id="stRoll"></div></div>
+    <div class="form-row"><div class="field"><label>Class</label><select id="stClass">${[...Array(12)].map((_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}</select></div><div class="field"><label>Section</label><select id="stSec"><option>A</option><option>B</option></select></div><div class="field"><label>Gender</label><select id="stGen"><option>Male</option><option>Female</option></select></div></div>
+    <div class="form-row"><div class="field"><label>Parent Name</label><input type="text" id="stParent"></div><div class="field"><label>Contact</label><input type="text" id="stContact"></div></div>
+    <div class="field"><label>Date of Birth</label><input type="date" id="stDob"></div>
+    <div style="display:flex;gap:.5rem;margin-top:.5rem;"><button class="btn btn-primary" onclick="saveStudent()"><i class="fa fa-save"></i> Add Student</button><button class="btn btn-outline" onclick="closeModal()">Cancel</button></div>`);
+}
+
+function saveStudent(){
+  const name=document.getElementById('stName').value.trim(); if(!name){showToast('Enter name','error');return;}
+  fetch(BACKEND+'/api/students',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,rollNo:document.getElementById('stRoll').value,class:document.getElementById('stClass').value,section:document.getElementById('stSec').value,gender:document.getElementById('stGen').value,parent:document.getElementById('stParent').value,contact:document.getElementById('stContact').value,dob:document.getElementById('stDob').value})})
+  .then(r=>r.json()).then(()=>{ refreshData('students').then(()=>{ closeModal(); renderStudents(); showToast('Student added!'); }); });
+}
+
+// ───── LEAVES ─────
+function renderLeaves(){
+  const role=currentUser.role;
+  const tabs={student:['apply-student','my-leaves'],teacher:['apply-teacher','approve-student','my-leaves'],principal:['approve-all','apply-teacher','my-leaves']};
+  const tabLabels={'apply-student':'Apply Leave','apply-teacher':'Apply Leave','approve-student':'Approve Student Leaves','approve-all':'Approve All Leaves','my-leaves':'My Leave History'};
+  const myTabs=tabs[role]||[], defaultTab=myTabs[0];
+  document.getElementById('pageContent').innerHTML=`<div class="page-anim"><div class="page-header"><h2>Leave Management</h2></div><div class="tabs">${myTabs.map(t=>`<button class="tab-btn${t===defaultTab?' active':''}" onclick="switchLeaveTab('${t}')">${tabLabels[t]}</button>`).join('')}</div><div id="leaveTabContent"></div></div>`;
+  switchLeaveTab(defaultTab);
+}
+
+function switchLeaveTab(tab){
+  document.querySelectorAll('.tab-btn').forEach(b=>{ const labels={'apply-student':'Apply Leave','apply-teacher':'Apply Leave','approve-student':'Approve Student Leaves','approve-all':'Approve All Leaves','my-leaves':'My Leave History'}; b.classList.toggle('active',b.textContent===labels[tab]); });
+  const c=document.getElementById('leaveTabContent');
+  if(tab==='apply-student') c.innerHTML=renderApplyStudentLeave();
+  else if(tab==='apply-teacher') c.innerHTML=renderApplyTeacherLeave();
+  else if(tab==='approve-student') c.innerHTML=renderApproveStudentLeaves();
+  else if(tab==='approve-all') c.innerHTML=renderApproveAllLeaves();
+  else if(tab==='my-leaves') c.innerHTML=renderMyLeaveHistory();
+}
+
+function renderApplyStudentLeave(){
+  return `<div class="card"><div class="card-title" style="margin-bottom:1rem;"><i class="fa fa-calendar-minus"></i> Apply for Leave</div>
+    <div class="form-row"><div class="field"><label>Student Name</label><input type="text" value="${currentUser.name}" disabled></div><div class="field"><label>Leave Type</label><select id="lType"><option>Medical</option><option>Personal</option><option>Family</option><option>Other</option></select></div></div>
+    <div class="form-row"><div class="field"><label>From Date</label><input type="date" id="lFrom" value="${fmtDate(new Date(today.getTime()+86400000))}"></div><div class="field"><label>To Date</label><input type="date" id="lTo" value="${fmtDate(new Date(today.getTime()+86400000))}"></div></div>
+    <div class="field"><label>Reason</label><textarea id="lReason"></textarea></div>
+    <button class="btn btn-primary" onclick="submitStudentLeave()"><i class="fa fa-paper-plane"></i> Submit Application</button>
+  </div>`;
+}
+
+function submitStudentLeave(){
+  const reason=document.getElementById('lReason').value.trim(); if(!reason){showToast('Enter reason','error');return;}
+  fetch(BACKEND+'/api/leaves',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'student',applicant:currentUser.id,name:currentUser.name,class:currentUser.class,section:currentUser.section,fromDate:document.getElementById('lFrom').value,toDate:document.getElementById('lTo').value,reason,leaveType:document.getElementById('lType').value})})
+  .then(r=>r.json()).then(()=>{ refreshData('leaves').then(()=>{ buildSidebar(); switchLeaveTab('my-leaves'); showToast('Leave application submitted!'); }); });
+}
+
+function renderApplyTeacherLeave(){
+  return `<div class="card"><div class="card-title" style="margin-bottom:1rem;"><i class="fa fa-calendar-minus"></i> Apply for Leave</div>
+    <div class="form-row"><div class="field"><label>Teacher Name</label><input type="text" value="${currentUser.name}" disabled></div><div class="field"><label>Leave Type</label><select id="tlType"><option>Casual</option><option>Medical</option><option>Emergency</option></select></div></div>
+    <div class="form-row"><div class="field"><label>From Date</label><input type="date" id="tlFrom" value="${fmtDate(new Date(today.getTime()+86400000))}"></div><div class="field"><label>To Date</label><input type="date" id="tlTo" value="${fmtDate(new Date(today.getTime()+86400000))}"></div></div>
+    <div class="field"><label>Reason</label><textarea id="tlReason"></textarea></div>
+    <button class="btn btn-primary" onclick="submitTeacherLeave()"><i class="fa fa-paper-plane"></i> Submit Application</button>
+  </div>`;
+}
+
+function submitTeacherLeave(){
+  const reason=document.getElementById('tlReason').value.trim(); if(!reason){showToast('Enter reason','error');return;}
+  fetch(BACKEND+'/api/leaves',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'teacher',applicant:currentUser.id,name:currentUser.name,fromDate:document.getElementById('tlFrom').value,toDate:document.getElementById('tlTo').value,reason,leaveType:document.getElementById('tlType').value})})
+  .then(r=>r.json()).then(()=>{ refreshData('leaves').then(()=>{ buildSidebar(); switchLeaveTab('my-leaves'); showToast('Leave submitted!'); }); });
+}
+
+function renderApproveStudentLeaves(){
+  const leaves=(DB.get('leaves')||[]).filter(l=>l.type==='student'&&l.teacherApproval==='pending');
+  if(!leaves.length) return `<div class="empty-state"><i class="fa fa-check-circle" style="color:var(--green)"></i><h3>No Pending Student Leaves</h3></div>`;
+  const rows=leaves.map(l=>`<tr><td>${l.name}</td><td>Class ${l.class}-${l.section}</td><td><span class="badge badge-navy">${l.leaveType}</span></td><td>${isoToDisplay(l.fromDate)} → ${isoToDisplay(l.toDate)}</td><td>${l.reason}</td><td style="white-space:nowrap;"><button class="btn btn-sm btn-success" onclick="actionLeave('${l.id}','teacher','approved')"><i class="fa fa-check"></i> Approve</button> <button class="btn btn-sm btn-danger" onclick="actionLeave('${l.id}','teacher','rejected')"><i class="fa fa-times"></i> Reject</button></td></tr>`).join('');
+  return `<div class="card"><div class="table-wrap"><table><thead><tr><th>Student</th><th>Class</th><th>Type</th><th>Dates</th><th>Reason</th><th>Action</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+
+function renderApproveAllLeaves(){
+  const pending=(DB.get('leaves')||[]).filter(l=>l.principalApproval==='pending');
+  if(!pending.length) return `<div class="empty-state"><i class="fa fa-check-circle" style="color:var(--green)"></i><h3>No Pending Leave Requests</h3></div>`;
+  const rows=pending.map(l=>`<tr><td>${l.name}</td><td><span class="badge badge-${l.type==='teacher'?'navy':'saffron'}">${l.type}</span></td><td>${isoToDisplay(l.fromDate)} → ${isoToDisplay(l.toDate)}</td><td style="font-size:.8rem;">${l.reason}</td><td style="white-space:nowrap;"><button class="btn btn-sm btn-success" onclick="actionLeave('${l.id}','principal','approved')"><i class="fa fa-check"></i> Approve</button> <button class="btn btn-sm btn-danger" onclick="actionLeave('${l.id}','principal','rejected')"><i class="fa fa-times"></i> Reject</button></td></tr>`).join('');
+  return `<div class="card"><div class="card-header"><div class="card-title"><i class="fa fa-list"></i> Pending Approvals</div><button class="btn btn-sm btn-success" onclick="approveAllLeaves()"><i class="fa fa-check-double"></i> Approve All</button></div><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Dates</th><th>Reason</th><th>Action</th></tr></thead><tbody>${rows}</tbody></table></div></div>`;
+}
+
+function approveAllLeaves(){
+  const leaves=DB.get('leaves')||[];
+  const pending=leaves.filter(l=>l.principalApproval==='pending');
+  Promise.all(pending.map(l=>fetch(BACKEND+'/api/leaves/'+l.id+'/action',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({actor:'principal',action:'approved'})}).then(r=>r.json())))
+  .then(()=>{ refreshData('leaves').then(()=>{ buildSidebar(); switchLeaveTab('approve-all'); showToast('All leaves approved!'); }); });
+}
+
+function actionLeave(id,actor,action){
+  fetch(BACKEND+'/api/leaves/'+id+'/action',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({actor,action})})
+  .then(r=>r.json()).then(()=>{ refreshData('leaves').then(()=>{ buildSidebar(); showToast(`Leave ${action}!`,action==='approved'?'success':'warning'); const tab=currentUser.role==='principal'?'approve-all':'approve-student'; switchLeaveTab(tab); }); });
+}
+
+function renderMyLeaveHistory(){
+  const leaves=(DB.get('leaves')||[]).filter(l=>l.applicant===currentUser.id);
+  if(!leaves.length) return `<div class="empty-state"><i class="fa fa-calendar-minus"></i><h3>No Leave Applications</h3></div>`;
+  const items=leaves.map(l=>`<div class="leave-item"><div class="leave-dot ${l.status}"></div><div class="card" style="margin-left:.5rem;"><div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.4rem;"><div><div style="font-family:'Poppins',sans-serif;font-weight:600;">${l.leaveType} Leave</div><div style="font-size:.8rem;color:var(--text2);">${isoToDisplay(l.fromDate)} → ${isoToDisplay(l.toDate)}</div><div style="font-size:.8rem;margin-top:.3rem;">${l.reason}</div></div><div style="text-align:right;"><span class="badge badge-${l.status==='approved'?'success':l.status==='rejected'?'danger':'warning'}">${l.status}</span></div></div></div></div>`).join('');
+  return `<div class="leave-timeline">${items}</div>`;
+}
+
+// ───── TIMETABLE ─────
+function renderTimetable(){
+  const days=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const periods=['8:00–8:45','8:45–9:30','9:30–10:15','10:15–10:30 Break','10:30–11:15','11:15–12:00','12:00–12:45'];
+  const breakIdx=3;
+  const tt10A=[['Mathematics','English','Science','Break','Hindi','Social Sci','Computer'],['Science','Hindi','Mathematics','Break','English','Computer','Sanskrit'],['English','Mathematics','Hindi','Break','Science','Sanskrit','Phy.Ed'],['Hindi','Science','Social Sci','Break','Mathematics','Phy.Ed','Art'],['Social Sci','Computer','English','Break','Mathematics','Science','Hindi'],['Phy.Ed','Art','Sanskrit','Break','Science','Mathematics','English']];
+  const subColors={'Mathematics':'#E8EAF6','Science':'#E8F5E9','English':'#E3F2FD','Hindi':'#FFF3E0','Social Sci':'#FCE4EC','Computer':'#F3E5F5','Sanskrit':'#FFF8E1','Phy.Ed':'#E0F2F1','Art':'#FBE9E7'};
+  const subTextColors={'Mathematics':'#1A237E','Science':'#1B5E20','English':'#0D47A1','Hindi':'#E65100','Social Sci':'#880E4F','Computer':'#4A148C','Sanskrit':'#F57F17','Phy.Ed':'#004D40','Art':'#BF360C'};
+  const headerRow=`<div class="tt-cell head"></div>`+days.map(d=>`<div class="tt-cell head">${d.substring(0,3)}</div>`).join('');
+  const bodyRows=periods.map((p,pi)=>{
+    const periodCell=`<div class="tt-cell" style="background:var(--bg);font-weight:600;font-size:.7rem;color:var(--text2);">${p}</div>`;
+    const cells=days.map((_,di)=>{ const subj=tt10A[di][pi]; if(pi===breakIdx) return `<div class="tt-cell" style="background:#F5F5F5;color:#9E9E9E;font-style:italic;">Recess</div>`; return `<div class="tt-cell" style="background:${subColors[subj]||'#F5F5F5'};color:${subTextColors[subj]||'#333'};">${subj}</div>`; }).join('');
+    return periodCell+cells;
+  }).join('');
+  document.getElementById('pageContent').innerHTML=`<div class="page-anim"><div class="page-header"><h2>Class Timetable</h2><span class="badge badge-navy">Class 10 – A | 2024–25</span></div><div class="card"><div style="overflow-x:auto;"><div class="tt-grid" style="min-width:600px;">${headerRow}${bodyRows}</div></div></div></div>`;
+}
+
+// ───── EVENTS ─────
+function renderEvents(){
+  const events=DB.get('events')||[];
+  const canAdd=currentUser.role!=='student';
+  const m=today.getMonth(), y=today.getFullYear();
+  const firstDay=new Date(y,m,1).getDay(), daysInMonth=new Date(y,m+1,0).getDate();
+  const dows=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  let calCells=dows.map(d=>`<div class="cal-head">${d}</div>`).join('');
+  for(let i=0;i<firstDay;i++) calCells+=`<div class="cal-day empty"></div>`;
+  for(let d=1;d<=daysInMonth;d++){
+    const dt=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const dayEvents=events.filter(e=>e.date===dt);
+    const dots=dayEvents.map(e=>`<div class="event-dot" style="background:${e.color};"></div>`).join('');
+    calCells+=`<div class="cal-day${d===today.getDate()?' today':''}" style="flex-direction:column;gap:2px;" title="${dayEvents.map(e=>e.title).join(', ')}">${d}${dots?`<div style="display:flex;gap:1px;">${dots}</div>`:''}</div>`;
+  }
+  const upcomingEvents=events.filter(e=>e.date>=fmtDate(today)).sort((a,b)=>a.date>b.date?1:-1).slice(0,6);
+  const evList=upcomingEvents.map(e=>{ const d=new Date(e.date); return `<div class="ev-item"><div class="ev-date" style="background:${e.color};"><span>${d.getDate()}</span><div style="font-size:.55rem;">${d.toLocaleDateString('en-IN',{month:'short'})}</div></div><div><div style="font-size:.85rem;font-weight:500;">${e.title}</div><div style="font-size:.73rem;color:var(--text2);">${d.toLocaleDateString('en-IN',{weekday:'long'})}</div></div></div>`; }).join('');
+  document.getElementById('pageContent').innerHTML=`<div class="page-anim">
+    <div class="page-header"><h2>Events Calendar</h2>${canAdd?`<button class="btn btn-primary" onclick="openAddEventModal()"><i class="fa fa-plus"></i> Add Event</button>`:''}</div>
+    <div style="display:grid;grid-template-columns:1fr 300px;gap:1rem;align-items:start;">
+      <div class="card"><div class="card-header"><div class="card-title"><i class="fa fa-calendar"></i> ${today.toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</div></div><div class="cal-grid">${calCells}</div></div>
+      <div class="card"><div class="card-title" style="margin-bottom:1rem;"><i class="fa fa-list"></i> Upcoming Events</div><div class="events-list">${evList||'<div class="empty-state" style="padding:1rem;"><i class="fa fa-calendar"></i><p>No upcoming events</p></div>'}</div></div>
+    </div>
+  </div>`;
+}
+
+function openAddEventModal(){
+  openModal('Add Event',`<div class="field"><label>Event Title</label><input type="text" id="evTitle"></div><div class="form-row"><div class="field"><label>Date</label><input type="date" id="evDate"></div><div class="field"><label>Type</label><select id="evType"><option value="general">General</option><option value="exam">Exam</option><option value="holiday">Holiday</option><option value="sports">Sports</option></select></div></div><div style="display:flex;gap:.5rem;margin-top:.5rem;"><button class="btn btn-primary" onclick="saveEvent()"><i class="fa fa-save"></i> Add</button><button class="btn btn-outline" onclick="closeModal()">Cancel</button></div>`);
+}
+
+function saveEvent(){
+  const title=document.getElementById('evTitle').value.trim(), date=document.getElementById('evDate').value;
+  if(!title||!date){showToast('Fill all fields','error');return;}
+  const typeColors={general:'#0277BD',exam:'#E65100',holiday:'#2E7D32',sports:'#6A1B9A'}, type=document.getElementById('evType').value;
+  fetch(BACKEND+'/api/events',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({title,date,type,color:typeColors[type]})})
+  .then(r=>r.json()).then(()=>{ refreshData('events').then(()=>{ closeModal(); renderEvents(); showToast('Event added!'); }); });
+}
+
+// ───── SETTINGS ─────
+function renderSettings(){
+  document.getElementById('pageContent').innerHTML=`<div class="page-anim"><div class="page-header"><h2>Settings & Profile</h2></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+      <div class="card"><div class="card-title" style="margin-bottom:1.2rem;"><i class="fa fa-user"></i> My Profile</div>
+        <div style="text-align:center;margin-bottom:1.2rem;"><div style="width:80px;height:80px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.8rem;font-weight:700;margin:0 auto 1rem;">${getInitials(currentUser.name)}</div>
+        <div style="font-family:'Poppins',sans-serif;font-size:1rem;font-weight:600;">${currentUser.name}</div><span class="badge badge-navy" style="text-transform:capitalize;">${currentUser.role}</span></div>
+        <div class="field"><label>Full Name</label><input type="text" value="${currentUser.name}"></div>
+        <button class="btn btn-primary" onclick="showToast('Profile updated!')"><i class="fa fa-save"></i> Save Profile</button>
+      </div>
+      <div><div class="card" style="margin-bottom:1rem;"><div class="card-title" style="margin-bottom:1.2rem;"><i class="fa fa-lock"></i> Change Password</div>
+        <div class="field"><label>Current Password</label><input type="password" placeholder="••••••••"></div>
+        <div class="field"><label>New Password</label><input type="password" placeholder="••••••••"></div>
+        <div class="field"><label>Confirm Password</label><input type="password" placeholder="••••••••"></div>
+        <button class="btn btn-outline" onclick="showToast('Password changed!')"><i class="fa fa-key"></i> Update Password</button></div>
+        <div class="card"><div class="card-title" style="margin-bottom:1rem;"><i class="fa fa-info-circle"></i> System Info</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem;"><div style="background:var(--bg);border-radius:8px;padding:.8rem;"><div style="font-size:.7rem;color:var(--text2);">School</div><div style="font-size:.83rem;font-weight:500;">PM SHRI KV Mandsaur</div></div><div style="background:var(--bg);border-radius:8px;padding:.8rem;"><div style="font-size:.7rem;color:var(--text2);">Board</div><div style="font-size:.83rem;font-weight:500;">CBSE</div></div></div>
+        <div class="section-divider" style="margin:1rem 0;"></div>
+        <button class="btn btn-danger" style="width:100%;" onclick="doLogout()"><i class="fa fa-sign-out-alt"></i> Logout</button></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// INIT
+// ============================================================
+document.getElementById('loginPage').style.display='flex';
+</script>
+</body>
+</html>

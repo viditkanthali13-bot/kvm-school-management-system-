@@ -1,0 +1,22 @@
+[
+  {
+    "id": "N001",
+    "title": "Annual Sports Day Registration Open",
+    "category": "general",
+    "target": "all",
+    "date": "2026-04-06",
+    "content": "All students must register by 15th.",
+    "pinned": false,
+    "postedBy": "principal"
+  },
+  {
+    "id": "N002",
+    "title": "Half-Yearly Examination Schedule",
+    "category": "exam",
+    "target": "all",
+    "date": "2026-04-06",
+    "content": "Half-yearly exams begin next Monday.",
+    "pinned": true,
+    "postedBy": "principal"
+  }
+]

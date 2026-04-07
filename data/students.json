@@ -1,0 +1,112 @@
+[
+  {
+    "id": "S001",
+    "name": "Aarav Sharma",
+    "rollNo": "01",
+    "class": "10",
+    "section": "A",
+    "gender": "Male",
+    "parent": "Rajesh Sharma",
+    "contact": "9876543210",
+    "dob": "2009-05-12"
+  },
+  {
+    "id": "S002",
+    "name": "Priya Patel",
+    "rollNo": "02",
+    "class": "10",
+    "section": "A",
+    "gender": "Female",
+    "parent": "Mahesh Patel",
+    "contact": "9876543211",
+    "dob": "2009-08-22"
+  },
+  {
+    "id": "S003",
+    "name": "Rohan Verma",
+    "rollNo": "03",
+    "class": "10",
+    "section": "A",
+    "gender": "Male",
+    "parent": "Suresh Verma",
+    "contact": "9876543212",
+    "dob": "2009-03-15"
+  },
+  {
+    "id": "S004",
+    "name": "Ananya Singh",
+    "rollNo": "04",
+    "class": "10",
+    "section": "A",
+    "gender": "Female",
+    "parent": "Vikram Singh",
+    "contact": "9876543213",
+    "dob": "2009-11-30"
+  },
+  {
+    "id": "S005",
+    "name": "Arjun Gupta",
+    "rollNo": "05",
+    "class": "10",
+    "section": "A",
+    "gender": "Male",
+    "parent": "Dinesh Gupta",
+    "contact": "9876543214",
+    "dob": "2009-07-05"
+  },
+  {
+    "id": "S006",
+    "name": "Kavya Joshi",
+    "rollNo": "01",
+    "class": "9",
+    "section": "B",
+    "gender": "Female",
+    "parent": "Ramesh Joshi",
+    "contact": "9876543215",
+    "dob": "2010-02-18"
+  },
+  {
+    "id": "S007",
+    "name": "Vivek Kumar",
+    "rollNo": "02",
+    "class": "9",
+    "section": "B",
+    "gender": "Male",
+    "parent": "Anil Kumar",
+    "contact": "9876543216",
+    "dob": "2010-04-25"
+  },
+  {
+    "id": "S008",
+    "name": "Sneha Yadav",
+    "rollNo": "03",
+    "class": "9",
+    "section": "B",
+    "gender": "Female",
+    "parent": "Mohan Yadav",
+    "contact": "9876543217",
+    "dob": "2010-09-10"
+  },
+  {
+    "id": "S009",
+    "name": "Karan Tiwari",
+    "rollNo": "04",
+    "class": "8",
+    "section": "A",
+    "gender": "Male",
+    "parent": "Sanjay Tiwari",
+    "contact": "9876543218",
+    "dob": "2011-01-14"
+  },
+  {
+    "id": "S010",
+    "name": "Riya Mishra",
+    "rollNo": "05",
+    "class": "8",
+    "section": "A",
+    "gender": "Female",
+    "parent": "Rakesh Mishra",
+    "contact": "9876543219",
+    "dob": "2011-06-28"
+  }
+]

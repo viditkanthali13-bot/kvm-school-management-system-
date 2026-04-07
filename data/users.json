@@ -1,0 +1,169 @@
+[
+  {
+    "id": "P001",
+    "username": "principal",
+    "password": "kvm@12345",
+    "role": "principal",
+    "name": "Mr. K.K. Shrivastava"
+  },
+  {
+    "id": "T001",
+    "username": "KV001",
+    "password": "kvm@12345",
+    "role": "teacher",
+    "name": "Dr. Sunita Sharma"
+  },
+  {
+    "id": "T002",
+    "username": "KV002",
+    "password": "kvm@12345",
+    "role": "teacher",
+    "name": "Mr. Rajesh Gupta"
+  },
+  {
+    "id": "T003",
+    "username": "KV003",
+    "password": "kvm@12345",
+    "role": "teacher",
+    "name": "Mrs. Priya Verma"
+  },
+  {
+    "id": "T004",
+    "username": "KV004",
+    "password": "kvm@12345",
+    "role": "teacher",
+    "name": "Mr. Anil Patel"
+  },
+  {
+    "id": "T005",
+    "username": "KV005",
+    "password": "kvm@12345",
+    "role": "teacher",
+    "name": "Mrs. Kavita Rao"
+  },
+  {
+    "id": "T006",
+    "username": "KV006",
+    "password": "kvm@12345",
+    "role": "teacher",
+    "name": "Mr. Suresh Chandra"
+  },
+  {
+    "id": "T007",
+    "username": "KV007",
+    "password": "kvm@12345",
+    "role": "teacher",
+    "name": "Mrs. Meera Singh"
+  },
+  {
+    "id": "T008",
+    "username": "KV008",
+    "password": "kvm@12345",
+    "role": "teacher",
+    "name": "Mr. Devendra Jain"
+  },
+  {
+    "id": "T009",
+    "username": "KV009",
+    "password": "kvm@12345",
+    "role": "teacher",
+    "name": "Mrs. Anjali Sharma"
+  },
+  {
+    "id": "T010",
+    "username": "KV010",
+    "password": "kvm@12345",
+    "role": "teacher",
+    "name": "Mr. Rakesh Malviya"
+  },
+  {
+    "id": "S001",
+    "username": "S001",
+    "password": "kvm@12345",
+    "role": "student",
+    "name": "Aarav Sharma",
+    "class": "10",
+    "section": "A"
+  },
+  {
+    "id": "S002",
+    "username": "S002",
+    "password": "kvm@12345",
+    "role": "student",
+    "name": "Priya Patel",
+    "class": "10",
+    "section": "A"
+  },
+  {
+    "id": "S003",
+    "username": "S003",
+    "password": "kvm@12345",
+    "role": "student",
+    "name": "Rohan Verma",
+    "class": "10",
+    "section": "A"
+  },
+  {
+    "id": "S004",
+    "username": "S004",
+    "password": "kvm@12345",
+    "role": "student",
+    "name": "Ananya Singh",
+    "class": "10",
+    "section": "A"
+  },
+  {
+    "id": "S005",
+    "username": "S005",
+    "password": "kvm@12345",
+    "role": "student",
+    "name": "Arjun Gupta",
+    "class": "10",
+    "section": "A"
+  },
+  {
+    "id": "S006",
+    "username": "S006",
+    "password": "kvm@12345",
+    "role": "student",
+    "name": "Kavya Joshi",
+    "class": "9",
+    "section": "B"
+  },
+  {
+    "id": "S007",
+    "username": "S007",
+    "password": "kvm@12345",
+    "role": "student",
+    "name": "Vivek Kumar",
+    "class": "9",
+    "section": "B"
+  },
+  {
+    "id": "S008",
+    "username": "S008",
+    "password": "kvm@12345",
+    "role": "student",
+    "name": "Sneha Yadav",
+    "class": "9",
+    "section": "B"
+  },
+  {
+    "id": "S009",
+    "username": "S009",
+    "password": "kvm@12345",
+    "role": "student",
+    "name": "Karan Tiwari",
+    "class": "8",
+    "section": "A"
+  },
+  {
+    "id": "S010",
+    "username": "S010",
+    "password": "kvm@12345",
+    "role": "student",
+    "name": "Riya Mishra",
+    "class": "8",
+    "section": "A"
+  }
+]
