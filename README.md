@@ -1,7 +1,6 @@
-# KVM School Portal
-KENDRIYA VIDAYALA MANDSAUR SCHOOL MANAGEMENT SYSTEM
+# KVM School Management Portal
 
-A school management system for Kendriya Vidyalaya Mandsaur built with Node.js + Express.
+A school management system for Kendriya Vidyalaya Mandsaur built with front end html and backend Node.js + Express.
 
 ## Note
 ⚠️ **Under Development** - Not fully developed yet.
